@@ -360,6 +360,15 @@ def watch_list(s, mode):
     return names, errors
 
 
+def in_field(paper, terms):
+    """True when the title or abstract mentions one of the subject's field words
+    (each matched at the start of a word). No list means no check."""
+    if not terms:
+        return True
+    text = ascii_lower(paper["title"] + " " + (paper.get("abstract") or ""))
+    return any(re.search(r"\b" + re.escape(t.lower()), text) for t in terms)
+
+
 def main():
     cfg = json.load(open(os.path.join(HERE, "sources.json")))
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -449,6 +458,8 @@ def main():
                 continue
             score, fams = match(p, s["families"])
             by = watched_in(p["authors"], watch_split)
+            if by and not fams and not in_field(p, s.get("author_context")):
+                by = []  # same name, different field: almost always another person
             if not fams and not by:
                 continue
             seen_ids |= ids
@@ -466,8 +477,9 @@ def main():
         # name can never push out a keyword match.
         by_keyword = sorted((p for p in found if p["families"]), key=rank, reverse=True)[:cap]
         chosen = {id(p) for p in by_keyword}
+        # Papers by two or more watched people come first: a strong sign it's the right group.
         by_author = sorted((p for p in found if p["watched_authors"] and id(p) not in chosen),
-                           key=rank, reverse=True)[:author_cap]
+                           key=lambda p: (len(p["watched_authors"]),) + rank(p), reverse=True)[:author_cap]
         picked = sorted(by_keyword + by_author, key=lambda p: (p["score"], p["date"] or ""), reverse=True)
         result["subjects"][sid] = {
             "title": s.get("title", sid),
