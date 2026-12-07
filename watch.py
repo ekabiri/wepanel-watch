@@ -103,10 +103,23 @@ def same_person(a, b):
     return ga == gb
 
 
+def is_watched(w, s):
+    """Strict match of a paper's author `s` against a watched person `w`.
+
+    An initial on the paper ('Wu, Z.', as bioRxiv lists everyone) is not enough
+    for a watched person whose full first name we know: common surnames would
+    pull in unrelated papers. arXiv and Crossref give full first names."""
+    if not w or not s or w[0] != s[0]:
+        return False
+    if len(s[1]) == 1 and len(w[1]) > 1:
+        return False
+    return same_person(w, s)
+
+
 def watched_in(authors, watch):
     """Names from `watch` (list of (name, split)) that appear in `authors`."""
     splits = [split_name(a) for a in authors]
-    return [name for name, w in watch if any(same_person(w, s) for s in splits)]
+    return [name for name, w in watch if any(is_watched(w, s) for s in splits)]
 
 
 def crossref_name(a):
@@ -179,19 +192,21 @@ def arxiv_by_author(name, since, max_pages=3):
 
 def crossref_by_author(name, since):
     """New Crossref works (journals, proceedings, bioRxiv and other preprints) by this person."""
-    params = {"query.author": name, "rows": 100,
-              "filter": (f"from-created-date:{since},type:journal-article,"
-                         "type:proceedings-article,type:posted-content"),
-              "select": "DOI,title,author,created,container-title,abstract,URL,institution,type"}
+    params = {"query.author": name, "rows": 50,
+              "filter": f"from-created-date:{since}",
+              "select": "DOI,title,author,created,container-title,abstract,URL,type,publisher"}
     if CONTACT:
         params["mailto"] = CONTACT
     msg = json.loads(get("https://api.crossref.org/works?" + urllib.parse.urlencode(params)))["message"]
     out = []
     for it in msg.get("items") or []:
+        if it.get("type") not in ("journal-article", "proceedings-article", "posted-content"):
+            continue
         p = crossref_item(it, "")
         if it.get("type") == "posted-content":
-            inst = (it.get("institution") or [{}])[0].get("name") or ""
-            p["venue"] = inst or "Preprint"
+            doi = (it.get("DOI") or "").lower()
+            p["venue"] = ("bioRxiv/medRxiv" if doi.startswith(("10.1101/", "10.64898/"))
+                          else "Preprint" + (f" ({it['publisher']})" if it.get("publisher") else ""))
         if watched_in(p["authors"], [(name, split_name(name))]):
             out.append(p)
     return out
@@ -370,19 +385,23 @@ def main():
         watch, author_errors = watch_list(s, mode)
         errors += author_errors
         watch_split = [(n, split_name(n)) for n in watch]
-        failed = 0
+        done, hits = {"arXiv": 0, "Crossref": 0}, {"arXiv": 0, "Crossref": 0}
         for name in watch:
-            key = split_name(name)
-            try:
-                if key not in author_cache:
-                    author_cache[key] = arxiv_by_author(name, since) + crossref_by_author(name, since)
-                    time.sleep(1)
-                pool += author_cache[key]
-            except Exception as e:
-                failed += 1
-                errors.append(f"author search {name}: {e}")
+            for src, fn in (("arXiv", arxiv_by_author), ("Crossref", crossref_by_author)):
+                key = (src, split_name(name))
+                try:
+                    if key not in author_cache:
+                        author_cache[key] = fn(name, since)
+                        time.sleep(1)
+                    pool += author_cache[key]
+                    done[src] += 1
+                    hits[src] += len(author_cache[key])
+                except Exception as e:
+                    errors.append(f"{src} author search {name}: {e}")
         if watch:
-            sources_used.append(f"author watch ({len(watch) - failed} of {len(watch)} authors searched)")
+            sources_used.append(
+                f"author watch: {len(watch)} authors; arXiv searched for {done['arXiv']} "
+                f"({hits['arXiv']} papers), Crossref for {done['Crossref']} ({hits['Crossref']} papers)")
         try:
             pool += arxiv_search(s.get("arxiv_query", []), since)
             sources_used.append("arXiv")
