@@ -1,62 +1,52 @@
 {
- "generated": "2026-12-01T02:56:32+00:00",
- "since": "2026-11-23",
- "until": "2026-12-01",
+ "generated": "2026-12-07T04:07:34+00:00",
+ "since": "2026-11-29",
+ "until": "2026-12-07",
  "subjects": {
   "beyond-backprop": {
    "title": "Beyond Backprop",
-   "matched": 10,
+   "matched": 14,
    "candidates": [
     {
-     "title": "Do We Really Need an LLM for Weight-Space Programming? A Unified Forward-Only Optimization Framework and Its Capability Boundaries",
+     "title": "Denoising Predictive Coding: End-to-End Generative World Models",
      "authors": [
-      "Lin Yao"
+      "Dongwon Kim",
+      "Yeho Gwon",
+      "Gawon Seo",
+      "Ying Wang",
+      "Gaoyue Zhou",
+      "Jeany Son",
+      "Suha Kwak"
      ],
-     "date": "2026-11-25",
-     "arxiv": "2611.34612",
+     "date": "2026-12-04",
+     "arxiv": "2612.07941",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.34612",
-     "abstract": "Recent work on Weight-Space Programming demonstrates that large language models (LLMs) can edit neural weights without backpropagation, raising a fundamental question: is an LLM necessary for the underlying weight-space optimization itself? We introduce Forward Weight-Space Programming (FWSP), a deterministic, optimizer-LLM-free framework that turns forward observations into structured weight updates via two complementary analytic solvers: constrained analytic weight fitting (O1-O4) and protected subspace optimization (OrthGate, Protected FisherGate, and rank-r protected excision), orchestrated by automatic blind routing and paired verification with zero extra per-token compute. Across six modalities and twenty-three models (50K networks to 12B DiTs, 27B LLMs, and FP8 MoEs), blind routing reaches 83.3% exact dispatch vs. 33.3% for a 27B LLM agent with identical tools on 18 structured bli...",
+     "link": "https://arxiv.org/abs/2612.07941",
+     "abstract": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Ac...",
      "source": "arXiv API",
-     "families": [
-      "fo"
-     ],
-     "score": 4
-    },
-    {
-     "title": "Predictive coding networks capture human neural representations missing in supervised DNNs",
-     "authors": [
-      "Gütlin, D.",
-      "Kittelmann, D.",
-      "Auksztulewicz, R."
-     ],
-     "date": "2026-11-27",
-     "arxiv": null,
-     "doi": "10.64898/2026.09.18.752626",
-     "venue": "bioRxiv (neuroscience)",
-     "link": "https://www.biorxiv.org/content/10.64898/2026.09.18.752626v2",
-     "abstract": "Neuroscientific learning theories propose that the brain acquires knowledge by constructing internal world models. Supervised learning, the dominant approach in deep neural networks (DNN), relies on external category labels, making it difficult to reconcile with biological learning. There is an increasing trend towards more biologically valid approaches, such as predictive (minimize future surprise) or contrastive (minimize response to expected, maximize to unexpected inputs) objectives, but these approaches typically rely on pretrained DNN models that vary widely in architecture, size, and hyperparameters, making direct comparisons difficult. Here, we isolate the effect of learning by comparing small, identical networks trained with predictive, contrastive, and supervised learning objectives, as well as local (layer-restricted) vs. global (full backpropagation) learning. Using represent...",
-     "source": "bioRxiv API",
      "families": [
       "pc"
      ],
      "score": 3
     },
     {
-     "title": "Low-Power Spiking Neural Network Acceleration with Differential Time Representation: A Modular Hardware Framework",
+     "title": "Spiking neural network initialization for scale-invariant stabilization at any spike rate",
      "authors": [
-      "Daniel Windhager",
-      "Lothar Ratschbacher",
-      "Bernhard A. Moser",
-      "Michael Lunglmayr"
+      "Reinier Willem Vos",
+      "Aurora Micheli",
+      "Nergis Tomen",
+      "Christophe De Wagter",
+      "Jan van Gemert",
+      "Sander M. Bohté",
+      "Guido C. H. E. de Croon"
      ],
-     "date": "2026-11-24",
-     "arxiv": "2611.32758",
+     "date": "2026-12-04",
+     "arxiv": "2612.07709",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.32758",
-     "abstract": "Spiking Neural Networks (SNNs) offer promising energy efficiency, making them well suited for energy-constrained applications. Much of their energy savings stems from the sparse encoding of spike trains. We show that spike trains can be represented more efficiently using Differential Time Representation (DTR), which requires fewer bits than Address-Event Representation (AER) or equidistantly sampled 1-bit spike trains. To support multiple input spike trains, we provide a rigorous proof that DTR sequences can be merged with low complexity. We also provide a set of modular hardware streaming components using this representation that can be flexibly connected to construct custom accelerator architectures for specific SNNs. Tailoring the hardware architecture to the selected SNN is streamlined by a Python framework combining the modular hardware components into a full SNN implementation. We ...",
+     "link": "https://arxiv.org/abs/2612.07709",
+     "abstract": "Parameter initialization shapes training dynamics, convergence, and performance in neural networks. In spiking neural networks (SNNs), analytical initialization is complicated by three additional mechanisms -- binary spike outputs, temporal recurrence (leak), and reset-induced drops in membrane potential -- which together suppress activity propagation known as spike-rate collapse: (1) over time, where recurrence and reset reduce individual neurons' firing rate, and (2) across depth, where deficits in upstream activity compromise downstream layers. Prior initialization methods address only subsets of these challenges. We derive closed-form weight and bias distributions that jointly account for temporal recurrence, refractory reset, and signal propagation across depth. Our Closed-Form Stable (CFS) method is data-agnostic: it requires only the architecture and neuron hyperparameters. Our de...",
      "source": "arXiv API",
      "families": [
       "sn"
@@ -64,131 +54,158 @@
      "score": 3
     },
     {
-     "title": "Distinct and common motor and auditory predictive correlates during cue-outcome ‎association learning",
+     "title": "RV-WSP: Forward-Only Weight Editing for Ten-Class Visual Recognition",
      "authors": [
-      "Buaron, B.",
-      "Ben-Ami, S.",
-      "Mukamel, R."
+      "Haonan Tong",
+      "Zheng Pan"
      ],
-     "date": "2026-11-30",
+     "date": "2026-12-04",
+     "arxiv": "2612.07010",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.07010",
+     "abstract": "Can a vision--language model improve its responses on a ten-class recognition task by changing only the ten vocabulary rows that score the class answers? We study Regularized VLM Weight-Space Programming (\\method{}), a family of supervised, forward-only edits that fit these rows from cached activations without backpropagating through the model. The routed variant fits a ridge update using label supervision and a masked view available only during fitting. The edited models generate freely from a single unmasked image. We refit per checkpoint and task using 640 labeled images per fit on SVHN, MNIST, Fashion-MNIST, and CIFAR-10, with \\base{} and \\smol{}. All six non-SVHN model--task averages improve over the base model. On the full SVHN test split, both Qwen fits improve; one SmolVLM fit improves and the other falls back to the base model. Rank-8 LoRA has higher accuracy on all eight main-t...",
+     "source": "arXiv API",
+     "families": [
+      "fo"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Predictive anchoring explains stable and heterogeneous predictive coding in grid cells",
+     "authors": [
+      "De Wulf, W.",
+      "Dori, A.",
+      "Halcrow, C.",
+      "Hennig, M. H.",
+      "Nolan, M. F."
+     ],
+     "date": "2026-12-04",
      "arxiv": null,
-     "doi": "10.64898/2026.11.30.769874",
+     "doi": "10.64898/2026.12.03.771061",
      "venue": "bioRxiv (neuroscience)",
-     "link": "https://www.biorxiv.org/content/10.64898/2026.11.30.769874v1",
-     "abstract": "The ability to predict the sensory consequences of movements is a crucial component of goal-directed behavior. A central question in predictive processing is whether the brain relies on a domain-general mechanism or whether modality-specific predictive mechanisms exist. We used EEG (n = 30) and a de-novo learning task to compare neural activity associated with learning motor-visual and auditory-visual associations. Participants learned to associate either button-presses or tones with corresponding visual stimuli presented 500ms later. With respect to learning, we find less negative EEG signal during the delay period, as the association between predictor and visual stimulus strengthened. While learning-related differences were found throughout the delay period in the motor condition, they were restricted to the first 300ms following cue presentation in the auditory condition, suggesting d...",
+     "link": "https://www.biorxiv.org/content/10.64898/2026.12.03.771061v1",
+     "abstract": "How does the brain represent not only where an animal is, but where it is going? Grid cells provide a representation of space, yet their activity can also anticipate future locations. Whether this prediction is generated within grid networks or inherited from inputs is unclear. We combined analyses of recordings from mice and rats with computational modelling to distinguish these possibilities. A novel grid cell generalised linear model revealed an overall predictive bias, with stable differences in how far individual grid cells looked ahead, even within the same module. Our model comparisons identified predictive anchoring as a mechanism that explains both stable prediction and variance within modules. In this mechanism, spatial inputs that ordinarily help grid cells track current location instead guide them towards future locations. Consistent with this account, we find that neurons in...",
      "source": "bioRxiv API",
+     "families": [
+      "pc"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Boundary-damped wave dynamics enables local equilibrium propagation with finite-relaxation gradient bounds",
+     "authors": [
+      "Dino Vlahek",
+      "Dijana Oreški",
+      "Alen Kišić"
+     ],
+     "date": "2026-12-02",
+     "arxiv": null,
+     "doi": "10.1038/s41598-026-82489-4",
+     "venue": "Scientific Reports",
+     "link": "https://doi.org/10.1038/s41598-026-82489-4",
+     "abstract": "Abstract Wave dynamics can transport learning perturbations through a physical network, but a conservative interior does not itself relax. We study second-order equilibrium propagation with direct dissipation restricted to selected accessible coordinates. The collocated energy-decay identity and the no-dark-mode observability condition are classical control-theoretic ingredients. Here they determine when localized damping can generate the equilibria required by centered equilibrium propagation. We derive a model-aware finite-relaxation gradient-error bound and show, in the weak-damping regime, that modal participation controls the relaxation rate even when all modes are observable. Numerical experiments recover the $$\\:O(\\beta ^2)\\:$$ centered-gradient scaling, an energy-balance residual of $$\\:1.63\\times 10^{-9}\\:$$ , and the predicted cube-root relation between nudging strength and end...",
+     "source": "Crossref API",
+     "families": [
+      "eq"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Supervised Hebbian Class Networks: Regression Without Backpropagation",
+     "authors": [
+      "John Loverich"
+     ],
+     "date": "2026-12-01",
+     "arxiv": "2612.01030",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.01030",
+     "abstract": "This paper shows how to use supervised Hebbian class networks for regression. The idea is to use the sign of the prediction error to guide a Hebbian update in every layer. For scalar curve fitting, there is one prediction, so every hidden neuron can use the same error sign. For implicit image representation, the network predicts red, green, and blue at a given position. Each hidden neuron contributes to one color channel and uses that channel's error sign. For image generation, an autoencoder learns to reconstruct an image with 12,288 output values. There are too many outputs to assign a hidden neuron to each one, so each hidden neuron takes a vote over a group of output errors. This lets the encoder and decoder learn together without backpropagation or a separately fitted readout.",
+     "source": "arXiv API",
+     "families": [
+      "fo"
+     ],
+     "score": 3
+    },
+    {
+     "title": "SpikeBill: An Open Cost Simulator for Large Spiking Neural Networks on Multi-Chip Neuromorphic Systems",
+     "authors": [
+      "Hyunseok Oh",
+      "Youngki Lee"
+     ],
+     "date": "2026-11-29",
+     "arxiv": "2611.39354",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2611.39354",
+     "abstract": "Spiking neural network (SNN) papers report energy as operation counts times 45 nm per-operation energies, which leaves out weight-memory reads, spike routing, step synchronisation and static power. We present SpikeBill, an open simulator of SNN energy and latency on multi-chip neuromorphic systems; its inputs are the model, its firing rates and a chip file whose values carry sources and, where uncertain, ranges. Summing expected event counts over a core-and-chip mapping instead of simulating spikes, it handles $3.35\\times10^{8}$ neurons on 1406 chips in three minutes. On held-out Loihi 1 workloads it matches the event-level simulator SANA-FE within 0.25% in energy; we have no silicon measurements, and our Loihi 2 energies rest on one calibration workload. An estimate from event counts on the fewest chips is 2$\\times$ low in energy for a spiking vision transformer whose weight copies spre...",
+     "source": "arXiv API",
+     "families": [
+      "sn"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Echo learning enables biologically plausible temporal credit assignment",
+     "authors": [
+      "Alice S. Dauphin",
+      "Guillaume Pourcel"
+     ],
+     "date": "2026-12-01",
+     "arxiv": "2612.01652",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.01652",
+     "abstract": "Biologically plausible learning requires temporal credit assignment without backpropagation through time (BPTT). Hamiltonian Echo Learning (HEL) achieves this by running a neural system twice: first, an inference phase then an input-reversed echo phase, and recovers exact BPTT gradients. We identify spatio-temporal sum-separability of the Hamiltonian as the structural condition making HEL's learning rule both spatially and temporally local. We showed its efficiency in practice by training end-to-end a Hopfield-inspired oscillatory RNN with dense, nonlinear recurrent connectivity in which HEL yields a contrastive Hebbian rule with constant memory. This rule matches full BPTT and outperforms e-prop and truncated BPTT on time-series classification and regression. We then relax HEL's Hamiltonian-reversibility constraint which forces unbiological connectivity and activation patterns to derive...",
+     "source": "arXiv API",
+     "families": [
+      "eq",
+      "fo"
+     ],
+     "score": 2
+    },
+    {
+     "title": "Localized Hebbian Learning Stability of Large-Scale On-line Active Learning Systems",
+     "authors": [
+      "Shuiwen Shen",
+      "Xiaodong Zhu",
+      "Honglei Zhang",
+      "Shangdong Yang",
+      "Yan Xiao",
+      "Qiong-zhong Chen",
+      "Zhihui Lin",
+      "Shubao Zhang"
+     ],
+     "date": "2026-12-03",
+     "arxiv": "2612.05101",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.05101",
+     "abstract": "Localising prediction error transforms the stability analysis of deep online learning from a globally coupled problem into one defined at the level of individual layers. This matters for deployed systems such as autonomous vehicles and robots, where sensory conditions change continuously and labelled targets are unavailable at run time. In conventional adaptation driven by error signals, an output residual must travel through many nonlinear layers before internal parameters can be updated, making convergence difficult to certify. This paper develops a local stability theory for online active learning systems in which each layer is corrected by its own mismatch. The local mismatch decouples the hierarchy, assigns each layer a Lyapunov energy that cannot increase, and extends stability from one representative layer to the entire system. A network based on predictive coding provides a concr...",
+     "source": "arXiv API",
      "families": [
       "pc"
      ],
      "score": 1
     },
     {
-     "title": "Structured stabilization in recurrent neural circuits through inhibitory synaptic plasticity",
+     "title": "NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation",
      "authors": [
-      "Festa, D.",
-      "Cusseddu, C.",
-      "Gjorgjieva, J."
+      "Michail Rontionov",
+      "Francisco Ayala Le Brun",
+      "Nassim Beladel",
+      "David Thomas",
+      "Charlotte Frenkel",
+      "Jens Egholm Pedersen"
      ],
-     "date": "2026-11-25",
-     "arxiv": null,
-     "doi": "10.1101/2024.10.12.618014",
-     "venue": "bioRxiv (neuroscience)",
-     "link": "https://www.biorxiv.org/content/10.1101/2024.10.12.618014v6",
-     "abstract": "In cortical circuits, inhibitory interneurons play a dual role: they regulate overall activity levels to prevent runaway excitation, and contribute to diverse computations. While unstructured inhibitory synaptic connections achieve the first role by homeostatically regulating firing rates, computational tasks often require structured excitatory-inhibitory (E/I) connectivity. Here, we consider a broad class of pairwise inhibitory spike-timing dependent plasticity (iSTDP) rules, demonstrating how inhibitory connections can self-organize to both stabilize excitation and generate functionally relevant connectivity motifs--a process we call \"structured stabilization\". We show that in both small E/I circuits and large spiking recurrent neural networks the choice of iSTDP rule can lead to either mutually connected E/I pairs, or to lateral inhibition, where an inhibitory neuron connects to an ex...",
-     "source": "bioRxiv API",
-     "families": [
-      "sn"
-     ],
-     "score": 1
-    },
-    {
-     "title": "HEAR, SEE, SPIKE ONCE: Highly Efficient NeuroAI Temporal Neural Networks for Low-Precision Multimodal Audio-Visual Classification and Online Learning",
-     "authors": [
-      "Shanmuga Venkatachalam",
-      "Quinn Jacobson",
-      "John Paul Shen"
-     ],
-     "date": "2026-11-24",
-     "arxiv": "2611.31884",
+     "date": "2026-12-02",
+     "arxiv": "2612.04296",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.31884",
-     "abstract": "Spiking neural networks for multimodal audio-visual classification reach high accuracy by adopting deep-learning machinery: multi-stage convolutional or transformer encoders trained end-to-end with surrogate-gradient backpropagation through time. These prior works typically rely on full-precision (32-bit) parameters and do not treat hardware efficiency as a primary design objective. In this paper, we propose NeuTNN-AV, a much simpler hardware-amenable multimodal substrate built on the recently proposed NeuroAI Temporal Neural Network (NeuTNN) and demonstrate that it can match or outperform state-of-the-art SNN baselines with a fraction of their synapse counts. NeuTNN neurons carry multiple active dendritic segments. Each input line spikes at most once (temporal coding) and every weight is learned via a local reward-modulated spike-timing dependent plasticity (STDP) rule. All weights are ...",
+     "link": "https://arxiv.org/abs/2612.04296",
+     "abstract": "Neuromorphic computing algorithms and hardware exploit temporal sparsity of neural computation to reduce energy and latency relative to conventional neural networks. The co-design gap between neuromorphic hardware and software platforms remains a significant barrier to progress in the field. The Neuromorphic Intermediate Representation (NIR) addresses this by formalising computations as platform-independent graphs of dynamical systems, representing neuromorphic computations as a composition of ``primitives'' which build up complex models or spiking neural networks (SNNs). NIR has been used as a comparability layer across platforms, but its effectiveness in communicating semantics is untested. In this paper, we test this assumption by constructing a compiler that lowers a NIR graph into a digital circuit, executable by an FPGA. We (1) establish a theoretical framework to carry NIR primiti...",
      "source": "arXiv API",
-     "families": [
-      "sn"
-     ],
-     "score": 1
-    },
-    {
-     "title": "TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming",
-     "authors": [
-      "Hani Alomari",
-      "Md Atabuzzaman",
-      "Chris Thomas"
-     ],
-     "date": "2026-11-23",
-     "arxiv": "2611.31233",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.31233",
-     "abstract": "CLIP-style dual encoders map images and text through two separate towers into a shared embedding space, where the two modalities occupy distinct regions separated by a modality gap. Retrieval fails when wrong matches, or hard negatives, outrank the correct one, and the gap is the usual suspect. Yet removing it post hoc degrades retrieval on every CLIP checkpoint we test. We introduce a paired statistic that identifies directions where the two towers agree more on hard negatives than on matched pairs. Mildly attenuating these directions improves retrieval while largely preserving the gap. We arrive at this correction through weight-space programming: guided by the statistic, an LLM agent inspects both towers and writes closed-form weight edits without backpropagation. Free to edit any component, the agent improves COCO test retrieval on all 13 CLIP checkpoints and edits an output projecti...",
-     "source": "arXiv API",
-     "families": [
-      "fo"
-     ],
-     "score": 1
-    },
-    {
-     "title": "Beyond Patching: Consistent Circuit Discovery via Gradient Spectral Analysis",
-     "authors": [
-      "Yujie Zhang",
-      "Tianyi Zhao",
-      "Guanghui Min",
-      "Chen Chen"
-     ],
-     "date": "2026-11-23",
-     "arxiv": "2611.30939",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.30939",
-     "abstract": "Mechanistic interpretability seeks to reverse-engineer neural networks by identifying small, faithful subgraphs--circuits--that implement specific behaviors. The dominant paradigm scores each unit by replacing its clean activation with a corrupted counterpart as causal intervention. While effective, this approach rests on a brittle prerequisite: the structure prompt pairs are task-specific, expensive to engineer, and silently couple the discovered circuit to prompt-design choices. In this work, we propose Spectral Circuit Analysis (SCA), a gradient-spectral pipeline that achieves consistent circuit discovery along both axes: stable across input formulations of the same task, and natively exposing structure shared across tasks. Our contributions are threefold. First, we provide a counterfactual-free reframing of circuit discovery: causally relevant directions are recoverable from the spec...",
-     "source": "arXiv API",
-     "families": [
-      "fo"
-     ],
-     "score": 1
-    },
-    {
-     "title": "Reparameterizing Your Object Detectors for Weight Space Programming",
-     "authors": [
-      "Chien-Yao Wang"
-     ],
-     "date": "2026-11-23",
-     "arxiv": "2611.29882",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.29882",
-     "abstract": "Weight-Space Programming (WSP) edits network weights without backpropagation, yet directly editing converged object detectors stalls or collapses because set prediction penalizes duplicate boxes as false positives while compact parameterizations trap weights in an isotropic Euclidean minimum. We propose Inverse-Reparameterized Object-Detection WSP (IR-ODWSP), lifting detector layers via exact function-preserving operators (E, C) into decoupled moment, 2D-DCT, PCA, and Stiefel-Procrustes subspaces. Solving winner-exclusive updates and folding back (Delta Params=0%, Delta FLOPs=0%) induces an anisotropic Riemannian metric, improving all 26/26 MS COCO settings across 17 YOLO26, EdgeCrafter, and RF-DETR detectors (up to +0.31 APs), +1.42 mAP cross-basin COCO-O, zeroimage repair (+2.95 mAP), and label-free weather adaptation (+2.79 AP). Without retraining, IR-ODWSP supports -100% to +100% lat...",
-     "source": "arXiv API",
-     "families": [
-      "fo"
-     ],
-     "score": 1
-    },
-    {
-     "title": "Distinct effects of aging and hearing loss on mouse auditory cortex",
-     "authors": [
-      "Fouda, S.",
-      "Sakata, S."
-     ],
-     "date": "2026-11-23",
-     "arxiv": null,
-     "doi": "10.64898/2026.11.20.768133",
-     "venue": "bioRxiv (neuroscience)",
-     "link": "https://www.biorxiv.org/content/10.64898/2026.11.20.768133v1",
-     "abstract": "Age-related hearing loss is accompanied by changes in auditory cortical activity, but it remains unclear which changes reflect aging itself and which depend on the loss of peripheral input. Here we compared spontaneous and sound-evoked activity in the auditory cortex of awake C57BL/6J (C57) mice, which develop early-onset hearing loss, with that of C57BL/6J x CBA/Ca F1 hybrid mice, which retain their hearing. In both strains, aging increased the irregularity of spontaneous firing and reduced the spike-timing precision of narrow-spiking neurons during natural sound presentation. In C57 mice, aging was additionally associated with a greater loss of sound-responsive neurons, increased spontaneous firing of broad-spiking neurons and more variable sound-evoked spike trains. At the level of individual neurons, the effect of sound on contrast entropy, a firing-rate-normalized measure of spike-p...",
-     "source": "bioRxiv API",
      "families": [
       "sn"
      ],
@@ -204,136 +221,46 @@
   },
   "computational-photolitography-dqrhi": {
    "title": "Computational Photolithography",
-   "matched": 6,
+   "matched": 2,
    "candidates": [
     {
-     "title": "Determining lithographic parameters of amorphous zeolitic imidazolate resists using machine learning",
-     "authors": [
-      "Kayley E. Waltz",
-      "Nikolaos Evangelou",
-      "Ioannis G. Kevrekidis"
-     ],
-     "date": "2026-11-27",
-     "arxiv": null,
-     "doi": "10.1117/1.jmm.25.4.044604",
-     "venue": "Journal of Micro/Nanopatterning, Materials, and Metrology",
-     "link": "https://doi.org/10.1117/1.jmm.25.4.044604",
-     "abstract": "Amorphous metal–imidazolate (a-M:Im) thin films have emerged as promising candidates for high-resolution electron beam (e-beam) and extreme ultraviolet (EUV) resists, yet their lithographic behavior remains challenging to optimize due to the complex interplay of exposure and development parameters. Here, we report a data-driven framework that integrates experimental dose-matrix patterning with machine learning (ML) analysis to quantitatively map processing conditions to resist performance metrics. Amorphous zinc imidazolate (aZnMIm) thin films (∼10 nm) were deposited by atomic/molecular layer deposition, patterned using e-beam energies from 5 to 30 keV across a range of doses, and dry developed with hexafluoroacetylacetone (hfacH) vapor. Atomic force microscopy (AFM) was used to extract resist outputs including normalized height, area, volume, and perimeter. These data were used to train...",
-     "source": "Crossref API",
-     "families": [
-      "f4",
-      "f5"
-     ],
-     "score": 7
-    },
-    {
-     "title": "Mask roadmap for image optimization in high-NA EUVL metal logic single patterning",
-     "authors": [
-      "Nick Pellens",
-      "Guillaume Libeert",
-      "Joern-Holger Franke",
-      "Hamideh Hassani",
-      "Vicky Philipsen",
-      "Eric Hendrickx",
-      "Philippe Leray",
-      "Pieter Vanelderen",
-      "et al."
-     ],
-     "date": "2026-11-28",
-     "arxiv": null,
-     "doi": "10.1117/1.jmm.25.4.044403",
-     "venue": "Journal of Micro/Nanopatterning, Materials, and Metrology",
-     "link": "https://doi.org/10.1117/1.jmm.25.4.044403",
-     "abstract": "High-numerical-aperture (high-NA) extreme ultraviolet lithography (EUVL) is a key enabler for logic scaling beyond the 2 nm node, offering single-exposure patterning of aggressive metal layers while limiting process complexity, variability, and cost. However, the reduced depth of focus inherent to high-NA imaging shifts the dominant patterning limitations from process-related variability toward aerial image formation and resist-level transfer. Further logic scaling therefore requires an understanding of how mask-induced imaging effects influence the process window, stochastic variability, and productivity for complex metal logic layouts. This paper presents an imaging strategy for high-NA single-exposure metal patterning and shows how mask technology enables complex logic layouts below 20 nm pitch. Using imaging theory and rigorous simulations, we quantify the effects of mask-related cho...",
-     "source": "Crossref API",
-     "families": [
-      "f5"
-     ],
-     "score": 5
-    },
-    {
-     "title": "Optical study of beyond EUV mask and mirrors",
+     "title": "Mo-based multilayer for beyond EUV lithography",
      "authors": [
       "Naoki Hayase",
+      "Masashi Yoshimura",
+      "Satoru Suzuki",
+      "Shinji Yamakawa",
       "Tetsuo Harada"
      ],
-     "date": "2026-11-26",
+     "date": "2026-12-02",
      "arxiv": null,
-     "doi": "10.1117/1.jmm.25.4.044402",
+     "doi": "10.1117/1.jmm.25.4.040501",
      "venue": "Journal of Micro/Nanopatterning, Materials, and Metrology",
-     "link": "https://doi.org/10.1117/1.jmm.25.4.044402",
-     "abstract": "BackgroundBeyond EUV (BEUV) lithography at 6.6 nm wavelength suffers from the small refractive- index contrast and requires multilayer (ML) mirrors of around 200 pairs. The large number of ML interfaces amplifies scattered light arising from surface roughness, and a greater effective reflection plane depth (Zeff) of ML drives mask 3D effect (M3D) in photomasks. The problems originate from the same low-contrast constraint, and a systematic metric linking reactive surface growth and surface roughness has been lacking to improve reflectivity. In addition, nitride-based BEUV mask absorbers against M3D have not been optimized in our previous study.AimWe investigate nitride-based BEUV optics to control kinetic roughness during gas-reactive deposition and identify a promising BEUV mask to control optical performance.ApproachA finite-mobility solid-on-solid model is introduced to describe reacti...",
+     "link": "https://doi.org/10.1117/1.jmm.25.4.040501",
+     "abstract": "BackgroundBeyond EUV (BEUV) lithography has been developing for further downscaling of semiconductor devices. We propose MoxN/B multilayer (ML) for designing high-reflectance, high-durability BEUV mirrors. High-reflectance MLs are key components for photomasks and BEUV optics. La-based MLs have reported reflectivities of over 60%, but their chemical stability against water vapor in air and BEUV-induced hydrogen plasma in lithography remains a concern. Therefore, alternative materials are required to improve durability.AimWe investigate the reflectivity and the durability of MoxN/B ML as an alternative to La-based ML.ApproachWe fabricated MoxN/B ML by unbalanced magnetron sputtering, and evaluated the BEUV reflectivity and EUV-induced hydrogen plasma durability at NewSUBARU synchrotron radiation facility. The profile of MoxN/B MLs was assessed by XRR and STEM-EDX.ResultsThe simulated refl...",
      "source": "Crossref API",
      "families": [
       "f5"
-     ],
-     "score": 4
-    },
-    {
-     "title": "A Morphological Approach to Inverse Lithography",
-     "authors": [
-      "Gijs Bellaard",
-      "Bart M. N. Smets",
-      "Tim van der Leek",
-      "Alexandru Onose",
-      "Remco Duits"
-     ],
-     "date": "2026-11-24",
-     "arxiv": "2611.32742",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.32742",
-     "abstract": "Lithography is a critical step in the manufacturing of chips that works by projecting light through a patterned mask and subsequently focusing it onto a photosensitive layer on top of a wafer. The task of finding a mask that prints a desired pattern on the wafer is called inverse lithography technology (ILT). The design of the mask is complicated by the fact that it must satisfy a set of constraints in order to be manufacturable. In this paper we provide a mathematical characterization of these constraints. Next, we develop a scoring function that allows us to measure whether a given mask satisfies the manufacturing constraints and if not, how badly the constraints are violated. Since our scoring function is (sub-)differentiable it can be used as the regularizer in a gradient-based inverse problem solver. We show that the resulting MorphILT algorithm that we developed can generate manufa...",
-     "source": "arXiv API",
-     "families": [
-      "f2"
      ],
      "score": 3
     },
     {
-     "title": "Wafer-Scale Route to Quantum-Sensitive Graphene: Making Every CVD Graphene Surface an Ultrasensitive Quantum Sensor Without Cleaning or Nanostructuring",
+     "title": "An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask",
      "authors": [
-      "Yaren Sezen",
-      "Mehmet Ali Sarsil",
-      "Mina Sofuani",
-      "Rabia Pala",
-      "Onur Ergen"
+      "Yinjian Zhao",
+      "Zhe Liu"
      ],
-     "date": "2026-11-26",
-     "arxiv": "2611.36273",
+     "date": "2026-12-01",
+     "arxiv": "2612.01003",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.36273",
-     "abstract": "Structural imperfections and processing residues in graphene are conventionally treated as defects to be eliminated before fabrication. We show they instead constitute a scalable resource: residues from incomplete removal of transfer polymers and photoresists spontaneously dewet into discrete nanodomes upon mild annealing, converting contamination into tunable quantum islands on unpatterned, as-grown CVD graphene. This requires no lithographic patterning, catalytic metals, or elevated temperatures, so any CVD graphene surface carrying typical residue can host such islands. In hourglass-shaped devices, these islands show well-defined Coulomb blockade, pseudomagnetic confinement from strain-induced hopping asymmetry, quantized charge-relaxation resistance near $h/2e^2$, and discrete capacitance steps. Coherent transport persists to room temperature, with coherence times up to 50 $μ$s. We f...",
+     "link": "https://arxiv.org/abs/2612.01003",
+     "abstract": "In extreme-ultraviolet (EUV) lithography, the plasma formed in hydrogen exposes the mask to ion bombardment. We develop a one-dimensional model for estimating the plasma response to the first EUV pulse at a floating, photoemitting mask. An analytical fluid baseline describes ion production, conversion, and transport. A semi-analytical extension follows ion trajectories in the sheath and carries their densities and fluxes at switch-off into the afterglow. At switch-off, both the extension and a three-dimensional particle-in-cell simulation show a positive-ion density peak where H+2 flows away from the mask. In the model, ions nearer the mask gain on those ahead because the outward sheath field decreases with distance. At the end of the 100-ns pulse, the normalized absolute error in total ion density within 3 mm of the mask is 5.6% for the extension and 25.1% for the baseline. The baseline...",
      "source": "arXiv API",
      "families": [
       "f5"
      ],
-     "score": 1
-    },
-    {
-     "title": "Noncontact Chemical and Morphological Profiling in Liquid via Fiber-Based Micro-FTIR",
-     "authors": [
-      "Ching-Ping Chang",
-      "Jaehyeon Kim",
-      "Guanhua Qiao",
-      "Jonathan Matsuura",
-      "Jimai Chen",
-      "Lalith Krishna Samanth Bonagiri",
-      "Yiran Zhao",
-      "Yingjie Zhang"
-     ],
-     "date": "2026-11-24",
-     "arxiv": "2611.31957",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.31957",
-     "abstract": "Liquid-phase mid-infrared (MIR) imaging is challenging due to the strong MIR light absorption of most liquid media. Existing liquid-phase MIR microscopy approaches overcame the background absorption using predominantly either ultrathin liquid cells or attenuated total reflection (ATR) setups. However, these designs introduce additional challenges, such as sample confinement, limited probe volume, probe perturbation, and/or lack of quantification capabilities. In this work, a fiber-based Fourier-transform infrared (FTIR) microspectroscopy method was developed to overcome the technical barriers of liquid-phase MIR characterization. By integrating a tapered fiber microprobe, a transmission-based optical setup, and a scanning stage, we achieved noncontact chemical and morphological profiling in liquid. The micro-FTIR capabilities were benchmarked by measuring a micropatterned photoresist sub...",
-     "source": "arXiv API",
-     "families": [
-      "f5"
-     ],
-     "score": 1
+     "score": 3
     }
    ],
    "sources": [
@@ -351,30 +278,91 @@
   },
   "photonic-metamaterials": {
    "title": "Photonic Metamaterials",
-   "matched": 15,
+   "matched": 19,
    "candidates": [
     {
-     "title": "Wide‐Field‐of‐View RGB‐Achromatic Bilayer Metalens for Compact Imaging Systems",
+     "title": "Large language model agents for dispersion engineering of visible1 achromatic metalenses",
      "authors": [
-      "Eunji Lee",
-      "Hyeonsu Heo",
-      "Seong‐Won Moon",
-      "Seungwoo Yoon",
-      "Dongkyo Oh",
-      "Seung‐Hwan Baek",
-      "Junsuk Rho"
+      "Alireza Khalilian",
+      "Saeid Khalilian",
+      "Hafiz Malik",
+      "Yasha Yi"
      ],
-     "date": "2026-11-24",
-     "arxiv": null,
-     "doi": "10.1002/adom.72066",
-     "venue": "Advanced Optical Materials",
-     "link": "https://doi.org/10.1002/adom.72066",
-     "abstract": "ABSTRACT Metalenses offer a compelling route toward miniaturized optical systems, yet the simultaneous correction of chromatic and off‐axis aberrations remains a central challenge, particularly for wide‐field‐of‐view (WFoV) operation in the visible spectrum. Although multilayer architectures can expand the available design freedom, their increased fabrication complexity limits their practical scalability. Here, we present a fabrication‐robust bilayer metalens that is achromatic at red (R), green (G), and blue (B) wavelengths, achieving a field of view of 30°. By integrating a quadratic phase profile with a phase–transmission library of bilayer unit cells, we simultaneously suppress chromatic dispersion and angle‐dependent aberrations. A sequential stacking strategy incorporating surface planarization and precise alignment ensures reliable fabrication. As a proof of concept, we implement ...",
-     "source": "Crossref API",
+     "date": "2026-11-30",
+     "arxiv": "2611.40198",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2611.40198",
+     "abstract": "The diameter of a visible achromatic metalens is limited by the group-delay span of its meta-atom library. Here, a large language model (LLM) agent that designs TiO2 meta-atoms from the simulated responses of its earlier proposals widens this span and enlarges the lens. In a prespecified benchmark with two design spaces, the agent with physics guidance widens the certified span more than the best of four non-LLM methods in all ten runs with the same number of proposals. It also leads in nine of ten at equal solver time, and removing the written physics guidance, while keeping the simulation feedback, makes no detectable difference to the span. In an exploratory search, cells designed by the agent set both ends of a library spanning 3.46 fs, against 2.83 fs for the standard library. This raises the nominal achromatic diameter at numerical aperture 0.2 from 16.7 to 20.5 um and the aperture...",
+     "source": "arXiv API",
      "families": [
-      "flat"
+      "flat",
+      "ai"
+     ],
+     "score": 9
+    },
+    {
+     "title": "PSO-Assisted Design of an Ultracompact and Nonvolatile Switch Using On-Chip Metasurfaces",
+     "authors": [
+      "Sanaz Zarei"
+     ],
+     "date": "2026-12-01",
+     "arxiv": "2612.00903",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.00903",
+     "abstract": "Reconfigurable light control in photonic integrated circuits is remarkably important for many emerging applications. Phase-change materials have been recognized as promising candidates to demonstrate photonic reconfigurability. Here, an on-chip metasurface-based phase-change switch with an ultracompact footprint of 6umx6um is inverse designed using particle swarm optimization (PSO) algorithm. The designed switch shows an insertion loss of less than 0.82dB and an extinction ratio between the outputs of more than 11.5dB at 1550nm, in both amorphous and crystalline states of the phase-change material Sb2Se3.",
+     "source": "arXiv API",
+     "families": [
+      "ai",
+      "rc"
      ],
      "score": 7
+    },
+    {
+     "title": "Revisiting \"Edge States\" in Photonic Time Crystals: The Role of Dispersion",
+     "authors": [
+      "Bryce Dixon",
+      "Calvin M. Hooper",
+      "Ian R. Hooper",
+      "Simon A. R. Horsley"
+     ],
+     "date": "2026-12-01",
+     "arxiv": "2612.01973",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.01973",
+     "abstract": "An interface between spatially periodic media can support edge states, their presence depending on the value of a topological index. Previous work has shown the existence of analogous states at temporal interfaces between periodically modulated materials, which we refer to as temporal localisations. Here we revisit the theory of temporal localisations in non-dispersive time-modulated media before extending this to a material with a simple resonant response. We show that the modifications due to dispersion mean that temporal localisations either require an extreme fine tuning of the input state, or occur within an incomplete band gap, leading to oscillations that do not decay in time. Both of these findings suggest that experiments should carefully analyse the dispersive response of their system before trying to find these confined states, and that such states are unlikely to exhibit any ...",
+     "source": "arXiv API",
+     "families": [
+      "tv"
+     ],
+     "score": 5
+    },
+    {
+     "title": "About time: Observation of time reflection at optical frequencies",
+     "authors": [
+      "Ohad Segal",
+      "Noa Konforty",
+      "Oded Schiller",
+      "Maxwell J. Tolchin",
+      "Tony Yasniger",
+      "Michael Birk",
+      "Alexander Palatnik",
+      "Soham Saha",
+      "et al."
+     ],
+     "date": "2026-12-03",
+     "arxiv": null,
+     "doi": "10.1126/science.aek6411",
+     "venue": "Science",
+     "link": "https://doi.org/10.1126/science.aek6411",
+     "abstract": "Time-reflection occurs when a wave is propagating in a medium undergoing a large abrupt change in its properties: the wave splits into a time-refracted wave and a time-reflected wave. The time-refracted wave continues along its original course whereas the time-reflected wave is propagating backwards in space with a reversed phase, while both experience frequency shift. These phenomena are fundamental to any wave system, but the most interesting are electromagnetic (EM) waves, specifically at optical frequencies, where they can couple to strong light-matter interactions mediated by electronic transitions. Here, we present the observation of time-reflection at optical frequencies. We induce an order-unity refractive-index change with sub-cycle duration, observe the time-reflection, and study its fundamental properties. These results provide a route for generating photonic time-crystals and...",
+     "source": "Crossref API",
+     "families": [
+      "tv"
+     ],
+     "score": 4
     },
     {
      "title": "Dual‐Band Terahertz Reconfigurable On‐Chip Modulator Based on Ge 2 Sb 2 Te 5 ‐Integrated Toroidal Dipole Metasurface",
@@ -402,178 +390,114 @@
      "score": 4
     },
     {
-     "title": "Programmable multipartite entanglement analogues",
+     "title": "Reconfigurable Beam-Steering Antenna Enabled by a Plasma Metasurface",
      "authors": [
-      "Long Chen",
-      "Qing Chun Yin",
-      "Zi Xuan Cai",
-      "Zhou He",
-      "Zhi Cai Yu",
-      "Zhihao Lan",
-      "Xiaohan Cui",
-      "Jian Wei You",
+      "Mohammad G. H. Alijani",
+      "Mirko Barbuto",
+      "Alessio Monti",
+      "Stefano Vellucci",
+      "Federica Di Bartolomeo",
+      "Tonino Giagnacovo",
+      "Roberto Filippone",
+      "Alessio Di Iorio",
       "et al."
      ],
-     "date": "2026-11-24",
-     "arxiv": "2611.32759",
+     "date": "2026-12-04",
+     "arxiv": "2612.07789",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.32759",
-     "abstract": "Quantum entanglement underpins the quantum information science. Its multipartite forms distribute coherence across several subsystems, but controlling their composition and order is increasingly difficult as more subsystems participate. Classical nonseparable waves provide accessible analogues of these structures, although existing implementations largely fix the participating degrees of freedom through their generating architectures. Here we overcome this constraint by making multipartiteness itself programmable in electromagnetic fields. A spatiotemporal metasurface reconfigures the identity and number of coherently linked state spaces independently across polarization, frequency, orbital angular momentum, wavevector direction, and orthogonal envelope modes. We realize complete Bell-like and Greenberger-Horne-Zeilinger-like families from bipartite to five-partite order and exchange con...",
+     "link": "https://arxiv.org/abs/2612.07789",
+     "abstract": "A reconfigurable beam-steering antenna based on a two-element transmissive plasma phase-gradient aperture is proposed and experimentally demonstrated. The plasma tubes function as tunable meta-elements whose effective complex permittivity follows a Drude-type dispersion and is dynamically controlled through the plasma frequency, enabling continuous transmission-phase tuning and reconfigurable spatial phase gradients without modifying the physical antenna geometry or employing embedded semiconductor components. Full-wave simulations of single- and dual-tube unit cells establish the relationship between plasma frequency, phase contrast, and beam deflection, with the steering mechanism interpreted using generalized Snell's law. An optimized WR-90-fed aperture operating at 10 GHz is experimentally implemented, demonstrating continuous and bidirectional beam steering through selective ionizat...",
      "source": "arXiv API",
      "families": [
-      "qm"
-     ],
-     "score": 4
-    },
-    {
-     "title": "Observation of programmable spatiotemporal quantum-inspired bits",
-     "authors": [
-      "Long Chen",
-      "Zi Xuan Cai",
-      "Qing Chun Yin",
-      "Zhou He",
-      "Zhi Cai Yu",
-      "Xiaohan Cui",
-      "Tie Jun Cui",
-      "Jian Wei You"
-     ],
-     "date": "2026-11-24",
-     "arxiv": "2611.32689",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.32689",
-     "abstract": "Coherent superposition allows information to be encoded in the geometry of physical states1-7. Preparing individual states, however, does not determine how they can be organized throughout a wave, because the wave propagation and modulation constrain the underlying interference. Here we observe programmable spatiotemporal quantum-inspired bits in a space-time metasurface. Coherent synthesis from four discrete responses per polarization channel produces two-component states with the projective geometry of a pure quantum bit. Joint state-space synthesis retains the interference constraints of the shared waveform while allowing distinct polarization states to coexist at different resolved frequencies. Paired spatial and temporal codes organize these states into the prescribed trajectories, reconfigurable Stokes skyrmions and distinct polarizations at 48 experimentally resolved nonzero harmo...",
-     "source": "arXiv API",
-     "families": [
-      "qm",
       "rc"
      ],
-     "score": 4
+     "score": 3
     },
     {
-     "title": "Broadband and Wide‐Angle Conformal Active Metasurface for Independent Amplitude and Phase Dynamic Manipulation",
+     "title": "Readout-aware quantum state discrimination with passive photonic devices",
      "authors": [
-      "Haiqing Chen",
-      "Tonghao Liu",
-      "Liuying Wang",
-      "Gu Liu",
-      "Chaoqun Ge",
-      "Dongshu Wang",
-      "Borui Wu"
+      "Mengfan Jiang",
+      "Abhinav Sinha",
+      "Lin Deng",
+      "Kai Wang"
+     ],
+     "date": "2026-12-03",
+     "arxiv": "2612.05337",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2612.05337",
+     "abstract": "Passive photonic devices such as metasurfaces offer compact implementations of quantum measurements, but optical loss and inaccessible outputs are unavoidable. For quantum state discrimination using lossy devices, the performance is described by an accuracy-rate curve rather than a single number. We develop a framework for designing passive photonic devices under their optimal classical readout for single-photon state discrimination. We determine the optimal state assignments and click-acceptance probabilities for each candidate optical response and use the resulting discrimination performance to guide device optimization. At each conclusive rate, we benchmark the conditional success probability against the quantum limit and against a fixed Helstrom measurement followed by optimal classical post-selection. We show that accepting clicks in order of confidence gives each fixed device a con...",
+     "source": "arXiv API",
+     "families": [
+      "qm"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Metasurface accelerated neural networks for gaze estimation in AR and VR",
+     "authors": [
+      "Yiying Dong",
+      "Zhuo Liu",
+      "Ruiqi Liang",
+      "Jinze He",
+      "Xinyuan Xue",
+      "Xiaokai Li",
+      "Sheng Liu",
+      "Yuanmu Yang"
+     ],
+     "date": "2026-12-01",
+     "arxiv": null,
+     "doi": "10.1038/s41467-026-80377-z",
+     "venue": "Nature Communications",
+     "link": "https://doi.org/10.1038/s41467-026-80377-z",
+     "abstract": "",
+     "source": "Crossref API",
+     "families": [
+      "ai"
+     ],
+     "score": 3
+    },
+    {
+     "title": "Polarization-Resolved Device Fingerprinting: From Rotation-Encoded Stokes Imaging to a Dual-Channel Metalens Reader",
+     "authors": [
+      "Alireza Khalilian",
+      "Saad Kiyani",
+      "Saeid Khalilian",
+      "Hasan Ali Arif",
+      "Hafiz Malik"
      ],
      "date": "2026-11-30",
-     "arxiv": null,
-     "doi": "10.1002/adom.72144",
-     "venue": "Advanced Optical Materials",
-     "link": "https://doi.org/10.1002/adom.72144",
-     "abstract": "ABSTRACT Metasurfaces have intrigued long‐standing interest and developed compelling applications for manipulating EM waves. However, most metasurfaces are restricted by planar geometries and static functionalities based on phase‐only or amplitude‐only modulation, which severely limits their functionality and applicability on curved platforms. Here, a broadband and wide‐angle conformal active metasurface (CAM) is proposed and experimentally demonstrated, whose meta‐atoms can independently manipulate the phase and amplitude of reflected waves by adjusting the bias voltage. Specifically, the amplitude can be continuously controlled between 0.04 and 0.98, and the phase can be switched between two states with about 180° difference. Thus, the proposed CAM realizes independent 1‐bit or multibit amplitude and 1‐bit phase modulation. The abilities of the CAM in manipulating EM waves are demonstr...",
-     "source": "Crossref API",
+     "arxiv": "2611.40216",
+     "doi": null,
+     "venue": "arXiv",
+     "link": "https://arxiv.org/abs/2611.40216",
+     "abstract": "Contactless authentication of electronic components requires a physical signature that can be read without powering the device. We study the linear polarization response of integrated-circuit markings as such a signature, using a rotation-encoded reference polarimeter at 450 and 660 nm and a reader without moving parts built from two polarization-selective silicon-rich-nitride metalenses at 660 nm, to our knowledge the first metalens-array reader for device fingerprinting. Least-squares Stokes estimates from 361-frame analyzer sweeps give a mean degree of linear polarization of 0.56-0.63 at 450 nm and 0.33-0.34 at 660 nm. With two independent half-sweeps as enrollment and probe, patch-level verification shows that polarization separates devices far more strongly than intensity. At 660 nm the decidability index rises from 1.5 for total intensity to 4.7 for the normalized Stokes vector and...",
+     "source": "arXiv API",
      "families": [
       "flat"
      ],
-     "score": 2
+     "score": 3
     },
     {
-     "title": "SPECTRA-RCWA: A Spectral Propagation Engine for Coupled-Wave Theory with Recursive Admittance",
+     "title": "Intrinsic Quantum Valley Hall Effect in Monolayer System",
      "authors": [
-      "Hyoseok Park"
+      "Yu-Hao Wan",
+      "Cheng-Ming Miao",
+      "Yu-Cheng Zhuang",
+      "Qing-Feng Sun"
      ],
-     "date": "2026-11-23",
-     "arxiv": "2611.30305",
+     "date": "2026-11-29",
+     "arxiv": "2611.39457",
      "doi": null,
      "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.30305",
-     "abstract": "Rigorous coupled-wave analysis (RCWA) is the standard full-wave solver for periodic metasurfaces, but every solve diagonalises a dense nonsymmetric matrix for each layer. Inverse design repeats this step for every wavelength, angle and polarisation of an objective. On a graphics processor it is the slow step, and its derivative fails where eigenvalues coincide or a diffraction order reaches cutoff. Here we introduce SPECTRA-RCWA, an RCWA forward and adjoint solver that never diagonalises the layer matrix. Each layer step uses three entire functions of the half-size layer matrix, evaluated by matrix products alone, and an admittance recursion, or scattering-matrix doubling for thick layers, keeps the evanescent orders stable. One adjoint field gives the gradient for every design value without a computational graph, and all solves of an objective run as one batch. For 144 solves with 578 x...",
-     "source": "arXiv API",
-     "families": [
-      "flat",
-      "ai"
-     ],
-     "score": 2
-    },
-    {
-     "title": "Theorem for spin-1 photonic pairs and non-Abelian holonomy in Maxwell Hamiltonians",
-     "authors": [
-      "Todd Van Mechelen",
-      "Wenbo Sun",
-      "Zubin Jacob"
-     ],
-     "date": "2026-11-27",
-     "arxiv": "2611.38346",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.38346",
-     "abstract": "Kramers degeneracy of spin-1/2 electrons, enforced by time reversal $\\mathcal T_e^{2}=-1$, protects electronic spin doublets that can support non-Abelian geometric evolution. In contrast, photons carry $\\mathcal T_{ph}^{2}=+1$ that does not enforce the degeneracy, and previous works on photonic Kramers analogs largely focused on pseudospin doublets engineered in photonic crystals and metamaterials without non-Abelian geometric evolution. Here, we prove a Kramers theorem for spin-1 photons through the symmetries of Maxwell Hamiltonians. The key ingredient of our theory is the parity-time anti-commutativity, which enforces the emergence of spin-1 photonic pairs at the same frequency and momentum. We further introduce magnetoelectric media that provide effective photon mass while preserving the parity-time anti-commutativity. We demonstrate that these massive photon pairs can acquire non-Ab...",
+     "link": "https://arxiv.org/abs/2611.39457",
+     "abstract": "We report an intrinsic quantum valley Hall (QVH) phase in monolayer honeycomb lattices that does not rely on real-space domain walls. A sublattice-dependent next-nearest-neighbor hopping generates a momentum-dependent mass that stabilizes valley-polarized edge states within a uniform bulk. We show that this phase admits a simple global geometric characterization: the Hamiltonian vector field $\\mathbf{d}(\\mathbf{k})$ forms a bowl-shaped surface that encloses the origin in parameter space. In this geometry, band-inversion surfaces (BIS) appear as closed loops that wind around the valley charges at $K$ and $K'$, providing a compact topological criterion for the emergence of momentum-separated valley edge modes. Transport simulations confirm a quantized, disorder-robust valley-polarized edge transport. Because the mechanism is formulated purely in terms of the $\\mathbf{d}(\\mathbf{k})$ textur...",
      "source": "arXiv API",
      "families": [
       "qm"
      ],
-     "score": 1
-    },
-    {
-     "title": "Topological metamaterial platform for bosonic qubits",
-     "authors": [
-      "D. O. Oriekhov",
-      "Mykola Luhanko",
-      "Genya Crossman",
-      "Guliuxin Jin",
-      "Radoica Draskic",
-      "Eliska Greplova"
-     ],
-     "date": "2026-11-26",
-     "arxiv": "2611.36029",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.36029",
-     "abstract": "Topologically protected qubits promise easier scaling of quantum devices through lower error rates and resilience to specific types of disorder. At the same time, they are currently harder to engineer in comparison to unprotected qubits. Here, we propose a quantum chip design solution that builds the topological protection bottom up from building blocks that are more accessible to engineer. Specifically, we encode the qubit into the chiral edge modes of a Chern insulator. We propose a quantum-spin-Hall analog built from two complex-conjugate copies of the Hofstadter model in an array of superconducting resonators, encode the logical states in counter-circulating wave packets in the two arrays, and construct a universal gate set -- $X$, $T$, $Z$, Hadamard and a controlled phase -- by optimizing the couplings at the scale of the lattice. The single-qubit gates reach process fidelities of $...",
-     "source": "arXiv API",
-     "families": [
-      "qm"
-     ],
-     "score": 1
-    },
-    {
-     "title": "Minimum Effective-Susceptibility Bounds for Arbitrary Polarization Transformations in Metasurfaces",
-     "authors": [
-      "Ravi Hegde"
-     ],
-     "date": "2026-11-25",
-     "arxiv": "2611.34146",
-     "doi": null,
-     "venue": "arXiv",
-     "link": "https://arxiv.org/abs/2611.34146",
-     "abstract": "Metasurfaces are increasingly employed for sophisticated polarization transformations, including general unitary and nonunitary Jones operations. Despite substantial advances in analytical synthesis methods, inverse design of these transformations remains challenging. Here, we show that the particular mathematical structure of Jones polarization transformations makes optimal effective-susceptibility synthesis analytically tractable within the generalized sheet transition condition (GSTC) framework. For reciprocal, lossless dipolar metasurfaces, we establish exact feasibility and global minimum attainment, and derive sharp effective-susceptibility bounds for representative unitary and nonunitary transformations. We identify when magnetoelectric coupling lowers the minimum susceptibility, when it offers no resource advantage, and how the required material response depends on the prescribed...",
-     "source": "arXiv API",
-     "families": [
-      "ai"
-     ],
-     "score": 1
-    },
-    {
-     "title": "Excitonic electrically tunable metaatoms for visible light",
-     "authors": [
-      "Janna Wilhelmsen",
-      "Longzhu Liu",
-      "Harry Miyosi Silalahi",
-      "Suraya Kazi",
-      "Giancarlo Cincotti",
-      "Shangzhi Chen",
-      "Dongqing Lin",
-      "Yulong Duan",
-      "et al."
-     ],
-     "date": "2026-11-25",
-     "arxiv": null,
-     "doi": "10.1038/s41467-026-79552-z",
-     "venue": "Nature Communications",
-     "link": "https://doi.org/10.1038/s41467-026-79552-z",
-     "abstract": "Abstract Phase-gradient metasurfaces shape optical wavefronts through arrays of optical nanoantennas acting as metaatoms. While dynamic tunability forms a major frontier in this area, direct electrical switching of metaatoms operating in the visible has remained challenging. Here, we present an exciton-based metaatom that is electrically tunable and operates in the visible. Its function originates from an excitonic absorption band of a dedoped conjugated polymer, which together with low background permittivity induces optical metallicity in the visible. This allows anisotropic nanostructures to exhibit polarization-dependent optical response through localized surface exciton-polariton resonances, rather than plasmons or dielectric Mie resonances. This function can be fully switched off through reversible doping by small bias potentials, which turns off the exciton-induced metallicity. Ou...",
-     "source": "Crossref API",
-     "families": [
-      "flat"
-     ],
-     "score": 1
+     "score": 3
     }
    ],
    "sources": [
