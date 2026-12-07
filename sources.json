@@ -1,5 +1,5 @@
 {
-  "_help": "One entry per WePanel subject. 'arxiv_query' = phrases sent to the arXiv search. 'families' = keyword rules: a paper matches a family when its title or abstract contains any 'terms' phrase AND (if 'require' is given) any 'require' phrase. 'seed_dois' = DOIs of papers already in the subject; the script looks up their journals and searches those journals each week. 'known' = arXiv IDs and DOIs already in the subject, so they are never suggested again. Matching ignores upper/lower case. 'watch_paper_authors' = which authors of the papers in 'known' to watch: 'first_last' (default), 'all' or 'none'. The script looks their names up on arXiv and Crossref each run and lists any new paper by them, whatever words it uses. 'authors' = extra names to watch for a subject (e.g. a group leader who is a middle author), written 'Given Family'. 'ignore_authors' = names to stop watching (e.g. a very common name that brings in noise). Author matches get their own slots, up to 'max_author_candidates_per_subject', so they never push out keyword matches.",
+  "_help": "One entry per WePanel subject. 'arxiv_query' = phrases sent to the arXiv search. 'families' = keyword rules: a paper matches a family when its title or abstract contains any 'terms' phrase AND (if 'require' is given) any 'require' phrase. 'seed_dois' = DOIs of papers already in the subject; the script looks up their journals and searches those journals each week. 'known' = arXiv IDs and DOIs already in the subject, so they are never suggested again. Matching ignores upper/lower case. 'watch_paper_authors' = which authors of the papers in 'known' to watch: 'first_last' (default), 'all' or 'none'. The script looks their names up on arXiv and Crossref each run and lists any new paper by them, whatever words it uses. 'authors' = extra names to watch for a subject (e.g. a group leader who is a middle author), written 'Given Family'. 'ignore_authors' = names to stop watching (e.g. a very common name that brings in noise). Author matches get their own slots, up to 'max_author_candidates_per_subject', so they never push out keyword matches. 'author_context' = field words for a subject: a paper found only through the author watch must mention one of them in its title or abstract (matched at the start of a word), which drops papers by different people who share a name. Leave it out to keep every author match.",
   "lookback_days": 8,
   "max_candidates_per_subject": 10,
   "max_author_candidates_per_subject": 5,
@@ -19,7 +19,8 @@
       "seed_dois": ["10.1038/s41598-026-41671-4", "10.1038/s41598-026-55364-5"],
       "known": ["2602.07697", "2603.09600", "2605.04346", "2605.20293", "2605.31022", "2606.03927", "2607.16612", "2608.03020", "2609.32350", "2609.33240", "2610.15933", "2611.11053", "2611.16666", "10.1038/s41598-026-41671-4", "10.1038/s41598-026-55364-5", "10.64898/2026.05.19.726261"],
       "authors": [],
-      "ignore_authors": []
+      "ignore_authors": [],
+      "author_context": ["neural network", "neuron", "neural circuit", "learning rule", "local learning", "backprop", "back-prop", "spiking", "neuromorphic", "synaptic", "plasticity", "hebbian", "predictive coding", "credit assignment", "energy-based", "equilibrium propagation", "forward-forward", "forward gradient", "zeroth-order", "fine-tuning", "language model", "deep learning", "cortex", "cortical"]
     },
     "computational-photolitography-dqrhi": {
       "title": "Computational Photolithography",
@@ -35,7 +36,8 @@
       "seed_dois": ["10.1021/acsapm.5c03773", "10.1109/TCAD.2024.3361400", "10.1109/TCAD.2025.3561233", "10.1117/1.JMM.23.4.041503", "10.1364/OPTICA.565511", "10.2494/photopolymer.38.409", "10.29026/oea.2024.230235", "10.3390/mi16101162", "10.37188/lam.2026.049"],
       "known": ["2308.12299", "2405.03574", "2405.09548", "2408.08969", "10.1021/acsapm.5c03773", "10.1109/TCAD.2024.3361400", "10.1109/TCAD.2025.3561233", "10.1117/1.JMM.23.4.041503", "10.1145/3676536.3676764", "10.1364/OPTICA.565511", "10.2494/photopolymer.38.409", "10.29026/oea.2024.230235", "10.3390/mi16101162", "10.3390/mi16111229", "10.37188/lam.2026.049"],
       "authors": [],
-      "ignore_authors": []
+      "ignore_authors": [],
+      "author_context": ["lithograph", "photomask", "photoresist", "euv resist", "mask optimization", "mask synthesis", "optical proximity", "euv", "extreme ultraviolet", "extreme-ultraviolet", "semiconductor manufacturing", "patterning", "wafer", "hotspot", "layout"]
     },
     "photonic-metamaterials": {
       "title": "Photonic Metamaterials",
@@ -51,7 +53,8 @@
       "seed_dois": ["10.1002/adom.71094", "10.1038/s41467-026-72332-9", "10.1038/s41565-026-02330-x", "10.1038/s41586-026-10369-y", "10.1126/sciadv.adu4133", "10.1126/science.adw8404"],
       "known": ["2409.10845", "2412.16856", "2504.14895", "2505.15026", "2509.02748", "2509.17184", "2510.02845", "2511.14190", "2512.12625", "2512.12888", "2601.05566", "2605.15632", "2609.12332", "10.1002/adom.71094", "10.1038/s41467-025-57516-z", "10.1038/s41467-026-72332-9", "10.1038/s41467-026-79650-y", "10.1038/s41565-025-01887-3", "10.1038/s41565-026-02330-x", "10.1038/s41586-026-10369-y", "10.1126/sciadv.adu4133", "10.1126/science.adw8404"],
       "authors": [],
-      "ignore_authors": []
+      "ignore_authors": [],
+      "author_context": ["metasurface", "metamaterial", "metalens", "meta-lens", "meta-atom", "meta-optic", "metagrating", "nanophotonic", "photonic", "plasmonic", "optical", "optics", "wavefront", "nanostructure", "nanoantenna", "time crystal", "time reflection", "time-varying", "entangled photon", "photon pair"]
     }
   }
 }
