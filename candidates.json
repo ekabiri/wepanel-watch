@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-07T04:07:34+00:00",
+ "generated": "2026-12-07T08:00:12+00:00",
  "since": "2026-11-29",
  "until": "2026-12-07",
  "subjects": {
   "beyond-backprop": {
    "title": "Beyond Backprop",
-   "matched": 14,
+   "matched": 44,
+   "matched_by_authors": 30,
    "candidates": [
     {
      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
@@ -28,7 +29,9 @@
      "families": [
       "pc"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Spiking neural network initialization for scale-invariant stabilization at any spike rate",
@@ -51,7 +54,9 @@
      "families": [
       "sn"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "RV-WSP: Forward-Only Weight Editing for Ten-Class Visual Recognition",
@@ -69,7 +74,9 @@
      "families": [
       "fo"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Predictive anchoring explains stable and heterogeneous predictive coding in grid cells",
@@ -90,7 +97,9 @@
      "families": [
       "pc"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Boundary-damped wave dynamics enables local equilibrium propagation with finite-relaxation gradient bounds",
@@ -109,7 +118,9 @@
      "families": [
       "eq"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Supervised Hebbian Class Networks: Regression Without Backpropagation",
@@ -126,7 +137,9 @@
      "families": [
       "fo"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "SpikeBill: An Open Cost Simulator for Large Spiking Neural Networks on Multi-Chip Neuromorphic Systems",
@@ -144,7 +157,9 @@
      "families": [
       "sn"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Echo learning enables biologically plausible temporal credit assignment",
@@ -163,7 +178,9 @@
       "eq",
       "fo"
      ],
-     "score": 2
+     "score": 2,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Localized Hebbian Learning Stability of Large-Scale On-line Active Learning Systems",
@@ -187,7 +204,9 @@
      "families": [
       "pc"
      ],
-     "score": 1
+     "score": 1,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation",
@@ -209,19 +228,219 @@
      "families": [
       "sn"
      ],
-     "score": 1
+     "score": 1,
+     "watched_authors": [],
+     "matched_by": "keywords"
+    },
+    {
+     "title": "Combination spinal cord stimulation at different frequencies produces sustained pain relief with immune activation",
+     "authors": [
+      "Huh, Y.",
+      "Song, S.",
+      "Chen, J.",
+      "Chen, T.",
+      "Zhang, T.",
+      "Hershey, B.",
+      "Esteller, R.",
+      "Ji, R.-R."
+     ],
+     "date": "2026-12-06",
+     "arxiv": null,
+     "doi": "10.64898/2026.08.06.742589",
+     "venue": "bioRxiv (neuroscience)",
+     "link": "https://www.biorxiv.org/content/10.64898/2026.08.06.742589v2",
+     "abstract": "Spinal cord stimulation (SCS) is an established therapy for neuropathic pain, typically delivered at either low (60 Hz) or high (1 kHz) frequencies, with analgesic effects largely dependent on active stimulation. Here, we investigated whether combined-frequency SCS produces sustained analgesia beyond stimulation periods and explored the underlying mechanisms. Using a spared nerve injury (SNI) model in both rats and mice, we applied dual-frequency SCS (60 Hz + 1 kHz). This paradigm produced robust reversal of mechanical allodynia during stimulation and, notably, a progressive and long-lasting analgesic effect that persisted for days to weeks after stimulation cessation. RNA sequencing revealed pronounced immune-related transcriptional changes in the spinal cord, including upregulation of innate immune, pro-resolution, and neutrophil-associated pathways. Functional studies demonstrated tha...",
+     "source": "bioRxiv API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Tianyi Chen"
+     ],
+     "matched_by": "authors"
+    },
+    {
+     "title": "Tandem-paralog dosage variation links multi-stress tolerance and antifungal responses in Pichia kudriavzevii",
+     "authors": [
+      "Hsieh, P.-H.",
+      "Sasaki, Y.",
+      "Wu, Z.-Y.",
+      "Lane, S.",
+      "Lu, J.",
+      "Zhang, Z.",
+      "Steindorff, A. S.",
+      "Yang, C.-I.",
+      "et al."
+     ],
+     "date": "2026-12-06",
+     "arxiv": null,
+     "doi": "10.1101/2025.08.29.673034",
+     "venue": "bioRxiv (genetics)",
+     "link": "https://www.biorxiv.org/content/10.1101/2025.08.29.673034v2",
+     "abstract": "Fungi encounter diverse environmental, industrial, and host-associated stresses, but genetic changes that improve fitness in one setting can carry costs in another. To investigate genetic links among stress responses, we integrated population genomics of 170 Pichia kudriavzevii isolates with multi-stress phenotyping and genome engineering. Tandem paralogs (TPs) showed elevated copy-number variation and were repeatedly prioritized as dosage-associated features of stress tolerance across industrial and antifungal conditions. Disrupting selected TP loci altered growth across multiple stresses, consistent with pleiotropic effects. In a companion adaptive laboratory evolution study, three independently evolved citramalate-tolerant populations acquired increased dosage at the gene1192/gene1193 TP locus. High-dosage evolved isolates showed altered relative growth under several antifungals, and ...",
+     "source": "bioRxiv API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Zhaoxian Wu"
+     ],
+     "matched_by": "authors"
+    },
+    {
+     "title": "Ripply1 and Gsc collectively suppress anterior endoderm differentiation from prechordal plate progenitors",
+     "authors": [
+      "Cheng, T.",
+      "Liu, X.",
+      "Dong, Y.",
+      "Tian, Y.",
+      "Xing, Y.-Y.",
+      "Chen, C.-Y.",
+      "Liu, C.",
+      "Li, Y.-F.",
+      "et al."
+     ],
+     "date": "2026-12-05",
+     "arxiv": null,
+     "doi": "10.1101/2023.05.29.542713",
+     "venue": "bioRxiv (developmental biology)",
+     "link": "https://www.biorxiv.org/content/10.1101/2023.05.29.542713v4",
+     "abstract": "During gastrulation, the mesendoderm is firstly specified by morphogens such as Nodal, and then segregates into endoderm and mesoderm in a Nodal concentration-dependent manner. However, the mechanism underlying the segregation and crosstalk of different sub-groups within the meso- and endoderm lineages remains unclear. Here, taking zebrafish prechordal plate (PP) and anterior endoderm (Endo) as research model, we integrate single-cell multi-omics analyses with live imaging to provide evidence that anterior Endo progenitors can arise directly from PP progenitors during gastrulation. A single-cell transcriptomic trajectory analysis of wild-type, ndr1 knockdown and lft1 knockout Nodal explants confirms the diversification of anterior Endo fate from PP progenitors. Gene Ontology (GO) enrichment analysis identifies that the change of chromatin organization potentiates the segregation of anter...",
+     "source": "bioRxiv API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Xinyang Liu"
+     ],
+     "matched_by": "authors"
+    },
+    {
+     "title": "AutoScreen: AI Co-Scientist System for Target Discovery in Functional Genomics",
+     "authors": [
+      "Qu, Y.",
+      "Liu, X.",
+      "Wang, X.",
+      "Luo, X.",
+      "Chen, M.",
+      "Lyu, L.",
+      "Yin, M.",
+      "Hui, J.",
+      "et al."
+     ],
+     "date": "2026-12-04",
+     "arxiv": null,
+     "doi": "10.64898/2026.09.06.749678",
+     "venue": "bioRxiv (bioengineering)",
+     "link": "https://www.biorxiv.org/content/10.64898/2026.09.06.749678v2",
+     "abstract": "Target discovery in functional genomics remains largely manual and time-consuming, lacking systematic tools for efficient and reproducible gene-level hypothesis generation. We introduce AutoScreen, an AI co-scientist system supporting target discovery through both Pre-screen Design, which constructs perturbation libraries de novo from free-text research descriptions, and Post-screen Analysis, which re-ranks experimental screen hits by integrating statistical scores with biological context. AutoScreen leverages the complementary strengths of multiple specialist agents that perform deep research into multi-modal evidence, information restructuring, parallel searches across >26 biomedical databases, evidence synthesis, and target review to provide transparent, explainable gene prioritization with pipeline provenance. Across 320 genome-scale CRISPR screens as expert-curated benchmarks, AutoS...",
+     "source": "bioRxiv API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Tianyi Chen",
+      "Xinyang Liu"
+     ],
+     "matched_by": "authors"
+    },
+    {
+     "title": "H2O: A Foundation Model Bridging Histopathology to Spatial Multi-Omics Profiling",
+     "authors": [
+      "Gu, Y.",
+      "Wu, Z.",
+      "Yan, R.",
+      "Wang, Z.",
+      "Li, Y.",
+      "Lin, S.",
+      "Cui, Y.",
+      "Lai, H.",
+      "et al."
+     ],
+     "date": "2026-12-04",
+     "arxiv": null,
+     "doi": "10.64898/2026.04.21.717342",
+     "venue": "bioRxiv (bioinformatics)",
+     "link": "https://www.biorxiv.org/content/10.64898/2026.04.21.717342v2",
+     "abstract": "Spatial omics technologies have revolutionized the molecular profiling of tissues but remain constrained by high costs and limited scalability. While hematoxylin and eosin (H&E) staining is ubiquitous, it lacks molecular specificity. Here, we present H2O, a generalist AI framework that bridges the modality gap between histopathology and spatial multi-omics, enabling the direct inference of spatial transcriptomics (ST) and proteomics (SP) landscapes from routine H&E images. H2O integrates Vision Transformers (ViT) with Large Language Models (LLM) via contrastive learning to align histological morphology with semantic molecular knowledge. This cross-modal approach allows the model to incorporate spatial expression profiles into histological pattern recognition, effectively decoding the molecular heterogeneity underlying tissue morphology. Trained on a pan-tissue dataset of 1.3 million pair...",
+     "source": "bioRxiv API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Zhaoxian Wu"
+     ],
+     "matched_by": "authors"
     }
    ],
+   "watched_authors": [
+    "Garrett Kinman",
+    "Zeljko Zilic",
+    "Zhaoxian Wu",
+    "Tianyi Chen",
+    "Xiaoyi Jiang",
+    "Kai Xu",
+    "Lhea Beumer",
+    "Benjamin F. Grewe",
+    "Aleksandrs Baskakovs",
+    "Nicolas Legrand",
+    "Tian Qin",
+    "Wei-Min Huang",
+    "Linhan Xia",
+    "Shengxin Zhu",
+    "Xinyang Liu",
+    "Guosheng Hu",
+    "Francesco Innocenti",
+    "Pranith Dutta",
+    "Manobendra Nath Mondal",
+    "Jeffrey Seely",
+    "Julian Gould",
+    "Rafal Bogacz",
+    "Simon Brandt",
+    "Mihai A. Petrovici",
+    "Mohammadnavid Ghader",
+    "Mahmood Fazlali",
+    "Mehrzad Karamimanesh",
+    "Sung-Mo Kang",
+    "Yoshimasa Kubo"
+   ],
    "sources": [
+    "author watch (0 of 29 authors searched)",
     "arXiv",
     "bioRxiv",
     "Scientific Reports (ISSN 2045-2322)"
    ],
-   "errors": []
+   "errors": [
+    "author search Garrett Kinman: https://api.crossref.org/works?query.author=Garrett+Kinman&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Zeljko Zilic: https://api.crossref.org/works?query.author=Zeljko+Zilic&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Zhaoxian Wu: https://api.crossref.org/works?query.author=Zhaoxian+Wu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Tianyi Chen: https://api.crossref.org/works?query.author=Tianyi+Chen&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Xiaoyi Jiang: https://api.crossref.org/works?query.author=Xiaoyi+Jiang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Kai Xu: https://api.crossref.org/works?query.author=Kai+Xu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Lhea Beumer: https://api.crossref.org/works?query.author=Lhea+Beumer&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Benjamin F. Grewe: https://api.crossref.org/works?query.author=Benjamin+F.+Grewe&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Aleksandrs Baskakovs: https://api.crossref.org/works?query.author=Aleksandrs+Baskakovs&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Nicolas Legrand: https://api.crossref.org/works?query.author=Nicolas+Legrand&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Tian Qin: https://api.crossref.org/works?query.author=Tian+Qin&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Wei-Min Huang: https://api.crossref.org/works?query.author=Wei-Min+Huang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Linhan Xia: https://api.crossref.org/works?query.author=Linhan+Xia&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shengxin Zhu: https://api.crossref.org/works?query.author=Shengxin+Zhu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Xinyang Liu: https://api.crossref.org/works?query.author=Xinyang+Liu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Guosheng Hu: https://api.crossref.org/works?query.author=Guosheng+Hu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Francesco Innocenti: https://api.crossref.org/works?query.author=Francesco+Innocenti&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Pranith Dutta: https://api.crossref.org/works?query.author=Pranith+Dutta&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Manobendra Nath Mondal: https://api.crossref.org/works?query.author=Manobendra+Nath+Mondal&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jeffrey Seely: https://api.crossref.org/works?query.author=Jeffrey+Seely&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Julian Gould: https://api.crossref.org/works?query.author=Julian+Gould&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Rafal Bogacz: https://api.crossref.org/works?query.author=Rafal+Bogacz&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Simon Brandt: https://api.crossref.org/works?query.author=Simon+Brandt&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mihai A. Petrovici: https://api.crossref.org/works?query.author=Mihai+A.+Petrovici&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mohammadnavid Ghader: https://api.crossref.org/works?query.author=Mohammadnavid+Ghader&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mahmood Fazlali: https://api.crossref.org/works?query.author=Mahmood+Fazlali&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mehrzad Karamimanesh: https://api.crossref.org/works?query.author=Mehrzad+Karamimanesh&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Sung-Mo Kang: https://api.crossref.org/works?query.author=Sung-Mo+Kang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Yoshimasa Kubo: https://api.crossref.org/works?query.author=Yoshimasa+Kubo&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request"
+   ]
   },
   "computational-photolitography-dqrhi": {
    "title": "Computational Photolithography",
-   "matched": 2,
+   "matched": 3,
+   "matched_by_authors": 1,
    "candidates": [
     {
      "title": "Mo-based multilayer for beyond EUV lithography",
@@ -242,7 +461,9 @@
      "families": [
       "f5"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask",
@@ -260,10 +481,67 @@
      "families": [
       "f5"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
+    },
+    {
+     "title": "Async-SRBO: Disagreement-Driven Asynchronous Self-Review Bayesian Optimization for Microarchitecture Design Space Exploration",
+     "authors": [
+      "Yiyang Zhao",
+      "Xuyang Zhao",
+      "Zheng Wu",
+      "Tianning Gao",
+      "Keren Zhu",
+      "Zhaori Bi",
+      "Changhao Yan",
+      "Dian Zhou",
+      "et al."
+     ],
+     "date": "2026-12-01",
+     "arxiv": null,
+     "doi": "10.1109/tcad.2026.3759226",
+     "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+     "link": "https://doi.org/10.1109/tcad.2026.3759226",
+     "abstract": "",
+     "source": "Crossref API",
+     "families": [],
+     "score": 0,
+     "watched_authors": [
+      "Xuan Zeng"
+     ],
+     "matched_by": "authors"
     }
    ],
+   "watched_authors": [
+    "Guojin Chen",
+    "David Z. Pan",
+    "Bei Yu",
+    "Haoyu Yang",
+    "Haoxing Ren",
+    "Xing-Yu Ma",
+    "Shaogang Hao",
+    "Frances A. Houle",
+    "Samuel M. Blau",
+    "Martin D. F. Wong",
+    "Shuyuan Sun",
+    "Xuan Zeng",
+    "Linyong Pang",
+    "Aki Fujimura",
+    "Shaopeng Guo",
+    "Shiyuan Liu",
+    "Thiago J. dos Santos",
+    "Mark van de Kerkhof",
+    "Ziqi Li",
+    "Yayi Wei",
+    "Ke Wang",
+    "Kun Ren",
+    "Jiale Liu",
+    "Yijiang Shen",
+    "Pinxuan He"
+   ],
    "sources": [
+    "author watch (0 of 25 authors searched)",
     "arXiv",
     "ACS Applied Polymer Materials (ISSN 2637-6105)",
     "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (ISSN 0278-0070)",
@@ -274,11 +552,38 @@
     "Micromachines (ISSN 2072-666X)",
     "Light: Advanced Manufacturing (ISSN 2831-4093)"
    ],
-   "errors": []
+   "errors": [
+    "author search Guojin Chen: https://api.crossref.org/works?query.author=Guojin+Chen&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search David Z. Pan: https://api.crossref.org/works?query.author=David+Z.+Pan&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Bei Yu: https://api.crossref.org/works?query.author=Bei+Yu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Haoyu Yang: https://api.crossref.org/works?query.author=Haoyu+Yang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Haoxing Ren: https://api.crossref.org/works?query.author=Haoxing+Ren&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Xing-Yu Ma: https://api.crossref.org/works?query.author=Xing-Yu+Ma&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shaogang Hao: https://api.crossref.org/works?query.author=Shaogang+Hao&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Frances A. Houle: https://api.crossref.org/works?query.author=Frances+A.+Houle&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Samuel M. Blau: https://api.crossref.org/works?query.author=Samuel+M.+Blau&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Martin D. F. Wong: https://api.crossref.org/works?query.author=Martin+D.+F.+Wong&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shuyuan Sun: https://api.crossref.org/works?query.author=Shuyuan+Sun&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Xuan Zeng: https://api.crossref.org/works?query.author=Xuan+Zeng&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Linyong Pang: https://api.crossref.org/works?query.author=Linyong+Pang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Aki Fujimura: https://api.crossref.org/works?query.author=Aki+Fujimura&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shaopeng Guo: https://api.crossref.org/works?query.author=Shaopeng+Guo&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shiyuan Liu: https://api.crossref.org/works?query.author=Shiyuan+Liu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Thiago J. dos Santos: https://api.crossref.org/works?query.author=Thiago+J.+dos+Santos&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mark van de Kerkhof: https://api.crossref.org/works?query.author=Mark+van+de+Kerkhof&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Ziqi Li: https://api.crossref.org/works?query.author=Ziqi+Li&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Yayi Wei: https://api.crossref.org/works?query.author=Yayi+Wei&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Ke Wang: https://api.crossref.org/works?query.author=Ke+Wang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Kun Ren: https://api.crossref.org/works?query.author=Kun+Ren&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jiale Liu: https://api.crossref.org/works?query.author=Jiale+Liu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Yijiang Shen: https://api.crossref.org/works?query.author=Yijiang+Shen&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Pinxuan He: https://api.crossref.org/works?query.author=Pinxuan+He&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request"
+   ]
   },
   "photonic-metamaterials": {
    "title": "Photonic Metamaterials",
    "matched": 19,
+   "matched_by_authors": 1,
    "candidates": [
     {
      "title": "Large language model agents for dispersion engineering of visible1 achromatic metalenses",
@@ -299,7 +604,9 @@
       "flat",
       "ai"
      ],
-     "score": 9
+     "score": 9,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "PSO-Assisted Design of an Ultracompact and Nonvolatile Switch Using On-Chip Metasurfaces",
@@ -317,7 +624,9 @@
       "ai",
       "rc"
      ],
-     "score": 7
+     "score": 7,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Revisiting \"Edge States\" in Photonic Time Crystals: The Role of Dispersion",
@@ -337,7 +646,9 @@
      "families": [
       "tv"
      ],
-     "score": 5
+     "score": 5,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "About time: Observation of time reflection at optical frequencies",
@@ -362,7 +673,12 @@
      "families": [
       "tv"
      ],
-     "score": 4
+     "score": 4,
+     "watched_authors": [
+      "Ohad Segal",
+      "Mordechai Segev"
+     ],
+     "matched_by": "keywords and authors"
     },
     {
      "title": "Dual‐Band Terahertz Reconfigurable On‐Chip Modulator Based on Ge 2 Sb 2 Te 5 ‐Integrated Toroidal Dipole Metasurface",
@@ -387,7 +703,9 @@
      "families": [
       "rc"
      ],
-     "score": 4
+     "score": 4,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Reconfigurable Beam-Steering Antenna Enabled by a Plasma Metasurface",
@@ -412,7 +730,9 @@
      "families": [
       "rc"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Readout-aware quantum state discrimination with passive photonic devices",
@@ -432,7 +752,9 @@
      "families": [
       "qm"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Metasurface accelerated neural networks for gaze estimation in AR and VR",
@@ -456,7 +778,9 @@
      "families": [
       "ai"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Polarization-Resolved Device Fingerprinting: From Rotation-Encoded Stokes Imaging to a Dual-Channel Metalens Reader",
@@ -477,7 +801,9 @@
      "families": [
       "flat"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     },
     {
      "title": "Intrinsic Quantum Valley Hall Effect in Monolayer System",
@@ -497,10 +823,51 @@
      "families": [
       "qm"
      ],
-     "score": 3
+     "score": 3,
+     "watched_authors": [],
+     "matched_by": "keywords"
     }
    ],
+   "watched_authors": [
+    "Jiahao Yan",
+    "Baojun Li",
+    "Ohad Segal",
+    "Mordechai Segev",
+    "Jinyong Ma",
+    "Andrey A. Sukhorukov",
+    "Virat Tara",
+    "Arka Majumdar",
+    "David Dang",
+    "Wilton J. M. Kort-Kamp",
+    "Tongmiao Fan",
+    "Tingting Liu",
+    "Shuyuan Xiao",
+    "Carlota Ruiz de Galarreta",
+    "Agustin Mihi",
+    "Zeyuan Li",
+    "Viktar Asadchy",
+    "Tingwen Guo",
+    "Yannis Laplace",
+    "Haonan Hou",
+    "Jiang Xiong",
+    "Borui Xu",
+    "Chongzhao Wu",
+    "Enze Zhu",
+    "Zhun Wei",
+    "Yunquan Wu",
+    "Wenlong Lu",
+    "Mengdie Shi",
+    "Jing Zhou",
+    "Seokil Moon",
+    "Junsuk Rho",
+    "Jaewon Oh",
+    "Federico Capasso",
+    "Trung Hoang",
+    "Gyoujin Cho",
+    "Kerolos M. A. Yousef"
+   ],
    "sources": [
+    "author watch (0 of 36 authors searched)",
     "arXiv",
     "Advanced Optical Materials (ISSN 2195-1071)",
     "Nature Communications (ISSN 2041-1723)",
@@ -509,7 +876,44 @@
     "Science Advances (ISSN 2375-2548)",
     "Science (ISSN 0036-8075)"
    ],
-   "errors": []
+   "errors": [
+    "author search Jiahao Yan: https://api.crossref.org/works?query.author=Jiahao+Yan&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Baojun Li: https://api.crossref.org/works?query.author=Baojun+Li&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Ohad Segal: https://api.crossref.org/works?query.author=Ohad+Segal&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mordechai Segev: https://api.crossref.org/works?query.author=Mordechai+Segev&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jinyong Ma: https://api.crossref.org/works?query.author=Jinyong+Ma&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Andrey A. Sukhorukov: https://api.crossref.org/works?query.author=Andrey+A.+Sukhorukov&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Virat Tara: https://api.crossref.org/works?query.author=Virat+Tara&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Arka Majumdar: https://api.crossref.org/works?query.author=Arka+Majumdar&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search David Dang: https://api.crossref.org/works?query.author=David+Dang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Wilton J. M. Kort-Kamp: https://api.crossref.org/works?query.author=Wilton+J.+M.+Kort-Kamp&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Tongmiao Fan: https://api.crossref.org/works?query.author=Tongmiao+Fan&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Tingting Liu: https://api.crossref.org/works?query.author=Tingting+Liu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Shuyuan Xiao: https://api.crossref.org/works?query.author=Shuyuan+Xiao&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Carlota Ruiz de Galarreta: https://api.crossref.org/works?query.author=Carlota+Ruiz+de+Galarreta&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Agustin Mihi: https://api.crossref.org/works?query.author=Agustin+Mihi&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Zeyuan Li: https://api.crossref.org/works?query.author=Zeyuan+Li&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Viktar Asadchy: https://api.crossref.org/works?query.author=Viktar+Asadchy&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Tingwen Guo: https://api.crossref.org/works?query.author=Tingwen+Guo&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Yannis Laplace: https://api.crossref.org/works?query.author=Yannis+Laplace&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Haonan Hou: https://api.crossref.org/works?query.author=Haonan+Hou&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jiang Xiong: https://api.crossref.org/works?query.author=Jiang+Xiong&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Borui Xu: https://api.crossref.org/works?query.author=Borui+Xu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Chongzhao Wu: https://api.crossref.org/works?query.author=Chongzhao+Wu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Enze Zhu: https://api.crossref.org/works?query.author=Enze+Zhu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Zhun Wei: https://api.crossref.org/works?query.author=Zhun+Wei&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Yunquan Wu: https://api.crossref.org/works?query.author=Yunquan+Wu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Wenlong Lu: https://api.crossref.org/works?query.author=Wenlong+Lu&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Mengdie Shi: https://api.crossref.org/works?query.author=Mengdie+Shi&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jing Zhou: https://api.crossref.org/works?query.author=Jing+Zhou&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Seokil Moon: https://api.crossref.org/works?query.author=Seokil+Moon&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Junsuk Rho: https://api.crossref.org/works?query.author=Junsuk+Rho&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Jaewon Oh: https://api.crossref.org/works?query.author=Jaewon+Oh&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Federico Capasso: https://api.crossref.org/works?query.author=Federico+Capasso&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Trung Hoang: https://api.crossref.org/works?query.author=Trung+Hoang&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Gyoujin Cho: https://api.crossref.org/works?query.author=Gyoujin+Cho&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request",
+    "author search Kerolos M. A. Yousef: https://api.crossref.org/works?query.author=Kerolos+M.+A.+Yousef&rows=100&filter=from-created-date%3A2026-11-29%2Ctype%3Ajournal-article%2Ctype%3Aproceedings-article%2Ctype%3Aposted-content&select=DOI%2Ctitle%2Cauthor%2Ccreated%2Ccontainer-title%2Cabstract%2CURL%2Cinstitution%2Ctype -> HTTP Error 400: Bad Request"
+   ]
   }
  }
 }
