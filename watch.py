@@ -8,7 +8,12 @@ using free public APIs only (no AI, no keys):
   - Crossref API         https://api.crossref.org  (the journals the subject's
                          existing papers were published in)
 
+It also watches authors: it looks up who wrote the papers already in each
+subject (the arXiv IDs and DOIs in `known`), and searches arXiv and Crossref for
+anything new by them, whatever words it uses. Crossref also indexes bioRxiv.
+
 Reads sources.json, writes candidates.json. Python 3 standard library only.
+Run `python3 watch.py --list-authors` to print the watched authors and stop.
 """
 import datetime as dt
 import html
@@ -17,6 +22,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -56,6 +62,141 @@ def norm_title(t):
     return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
 
 
+# ---------------------------------------------------------------- author names
+
+def ascii_lower(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def split_name(name):
+    """'Federico Capasso' or 'Capasso, F.' -> ('capasso', 'federico' or 'f').
+
+    The family part is the last word of the surname, so 'de Haan' and
+    'Ruiz de Galarreta' compare on 'haan' and 'galarreta'. Returns None for
+    things that are not a person's name (e.g. 'et al.')."""
+    name = ascii_lower(name).strip()
+    if not name or "et al" in name:
+        return None
+    if "," in name:
+        family, given = (x.strip() for x in name.split(",", 1))
+    else:
+        parts = name.split()
+        if len(parts) < 2:
+            return None
+        family, given = parts[-1], " ".join(parts[:-1])
+    family = re.sub(r"[^a-z\-' ]", "", family).split()
+    given = re.findall(r"[a-z]+", given)
+    if not family or not given:
+        return None
+    return family[-1], given[0]
+
+
+def same_person(a, b):
+    """Two split names match when the family names are equal and the first given
+    names are equal, or one of them is only an initial with the same letter."""
+    if not a or not b or a[0] != b[0]:
+        return False
+    ga, gb = a[1], b[1]
+    if len(ga) == 1 or len(gb) == 1:
+        return ga[0] == gb[0]
+    return ga == gb
+
+
+def watched_in(authors, watch):
+    """Names from `watch` (list of (name, split)) that appear in `authors`."""
+    splits = [split_name(a) for a in authors]
+    return [name for name, w in watch if any(same_person(w, s) for s in splits)]
+
+
+def crossref_name(a):
+    return " ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", "")
+
+
+def authors_of_known(ids):
+    """Author lists of the papers in `known`, looked up on arXiv and Crossref."""
+    arxiv_ids = [i for i in ids if not i.startswith("10.")]
+    dois = [i for i in ids if i.startswith("10.")]
+    lists, errors = [], []
+    for k in range(0, len(arxiv_ids), 50):
+        url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(
+            {"id_list": ",".join(arxiv_ids[k:k + 50]), "max_results": 50})
+        try:
+            root = ET.fromstring(get(url))
+            for e in root.findall(ATOM + "entry"):
+                names = [clean(a.findtext(ATOM + "name")) for a in e.findall(ATOM + "author")]
+                if names:
+                    lists.append(names)
+        except Exception as e:
+            errors.append(f"arXiv author lookup: {e}")
+        time.sleep(3)
+    for doi in dois:
+        try:
+            data = json.loads(get("https://api.crossref.org/works/" + urllib.parse.quote(doi)))["message"]
+            names = [crossref_name(a) for a in data.get("author") or []]
+            if names:
+                lists.append(names)
+        except Exception as e:
+            errors.append(f"Crossref author lookup {doi}: {e}")
+        time.sleep(1)
+    return lists, errors
+
+
+def pick_authors(lists, mode):
+    """First and last author of each paper ('first_last'), or everyone ('all')."""
+    picked = []
+    for names in lists:
+        names = [n for n in names if split_name(n)]
+        if not names:
+            continue
+        picked += names if mode == "all" else [names[0], names[-1]]
+    seen = {}
+    for n in picked:
+        seen.setdefault(split_name(n), n)
+    # 'F. Capasso' is dropped when 'Federico Capasso' is also there
+    return [n for s, n in seen.items()
+            if len(s[1]) > 1 or not any(t[0] == s[0] and len(t[1]) > 1 and t[1][0] == s[1]
+                                        for t in seen)]
+
+
+def arxiv_by_author(name, since, max_pages=3):
+    """New arXiv papers whose author list contains this person."""
+    family, given = split_name(name)
+    q = f"au:{family}_{given[0]}"
+    out = []
+    for page in range(max_pages):
+        url = ("https://export.arxiv.org/api/query?" + urllib.parse.urlencode({
+            "search_query": q, "sortBy": "submittedDate", "sortOrder": "descending",
+            "start": page * 100, "max_results": 100}))
+        root = ET.fromstring(get(url))
+        entries = root.findall(ATOM + "entry")
+        out += arxiv_entries(entries, since)
+        time.sleep(3)
+        if len(entries) < 100 or any((e.findtext(ATOM + "published") or "")[:10] < since for e in entries):
+            break
+    return [p for p in out if watched_in(p["authors"], [(name, (family, given))])]
+
+
+def crossref_by_author(name, since):
+    """New Crossref works (journals, proceedings, bioRxiv and other preprints) by this person."""
+    params = {"query.author": name, "rows": 100,
+              "filter": (f"from-created-date:{since},type:journal-article,"
+                         "type:proceedings-article,type:posted-content"),
+              "select": "DOI,title,author,created,container-title,abstract,URL,institution,type"}
+    if CONTACT:
+        params["mailto"] = CONTACT
+    msg = json.loads(get("https://api.crossref.org/works?" + urllib.parse.urlencode(params)))["message"]
+    out = []
+    for it in msg.get("items") or []:
+        p = crossref_item(it, "")
+        if it.get("type") == "posted-content":
+            inst = (it.get("institution") or [{}])[0].get("name") or ""
+            p["venue"] = inst or "Preprint"
+        if watched_in(p["authors"], [(name, split_name(name))]):
+            out.append(p)
+    return out
+
+
 # ---------------------------------------------------------------- sources
 
 def arxiv_search(phrases, since):
@@ -70,30 +211,35 @@ def arxiv_search(phrases, since):
         entries = root.findall(ATOM + "entry")
         if not entries:
             break
-        reached_old = False
-        for e in entries:
-            published = (e.findtext(ATOM + "published") or "")[:10]
-            if published and published < since:
-                reached_old = True
-                continue
-            abs_url = e.findtext(ATOM + "id") or ""
-            m = re.search(r"abs/([^v\s]+)", abs_url)
-            aid = m.group(1) if m else abs_url
-            out.append({
-                "title": clean(e.findtext(ATOM + "title")),
-                "authors": [clean(a.findtext(ATOM + "name")) for a in e.findall(ATOM + "author")],
-                "date": published,
-                "arxiv": aid,
-                "doi": (e.findtext(ARXIV_NS + "doi") or "").strip() or None,
-                "venue": "arXiv",
-                "link": f"https://arxiv.org/abs/{aid}",
-                "abstract": clean(e.findtext(ATOM + "summary")),
-                "source": "arXiv API",
-            })
+        out += arxiv_entries(entries, since)
+        reached_old = any((e.findtext(ATOM + "published") or "")[:10] < since for e in entries)
         if reached_old or len(entries) < 100:
             break
         start += 100
         time.sleep(3)  # arXiv asks for 3 s between calls
+    return out
+
+
+def arxiv_entries(entries, since):
+    out = []
+    for e in entries:
+        published = (e.findtext(ATOM + "published") or "")[:10]
+        if not published or published < since:
+            continue
+        abs_url = e.findtext(ATOM + "id") or ""
+        m = re.search(r"abs/([^v\s]+)", abs_url)
+        aid = m.group(1) if m else abs_url
+        out.append({
+            "title": clean(e.findtext(ATOM + "title")),
+            "authors": [clean(a.findtext(ATOM + "name")) for a in e.findall(ATOM + "author")],
+            "date": published,
+            "arxiv": aid,
+            "doi": (e.findtext(ARXIV_NS + "doi") or "").strip() or None,
+            "venue": "arXiv",
+            "link": f"https://arxiv.org/abs/{aid}",
+            "abstract": clean(e.findtext(ATOM + "summary")),
+            "source": "arXiv API",
+        })
     return out
 
 
@@ -133,6 +279,22 @@ def crossref_journal_of(doi):
     return issns[0], name
 
 
+def crossref_item(it, journal_name):
+    parts = (it.get("created") or {}).get("date-parts") or [[None]]
+    date = "-".join(f"{p:02d}" if i else str(p) for i, p in enumerate(parts[0]) if p)
+    return {
+        "title": clean((it.get("title") or [""])[0]),
+        "authors": [crossref_name(a) for a in it.get("author") or []],
+        "date": date,
+        "arxiv": None,
+        "doi": it.get("DOI"),
+        "venue": (it.get("container-title") or [journal_name])[0],
+        "link": "https://doi.org/" + it.get("DOI", ""),
+        "abstract": clean(it.get("abstract")),
+        "source": "Crossref API",
+    }
+
+
 def crossref_new_in_journal(issn, name, since):
     out, cursor = [], "*"
     params = {"filter": f"from-created-date:{since},type:journal-article", "rows": 1000,
@@ -144,21 +306,7 @@ def crossref_new_in_journal(issn, name, since):
         url = f"https://api.crossref.org/journals/{issn}/works?" + urllib.parse.urlencode(params)
         msg = json.loads(get(url))["message"]
         items = msg.get("items") or []
-        for it in items:
-            authors = [" ".join(x for x in (a.get("given"), a.get("family")) if x) for a in it.get("author") or []]
-            parts = (it.get("created") or {}).get("date-parts") or [[None]]
-            date = "-".join(f"{p:02d}" if i else str(p) for i, p in enumerate(parts[0]) if p)
-            out.append({
-                "title": clean((it.get("title") or [""])[0]),
-                "authors": authors,
-                "date": date,
-                "arxiv": None,
-                "doi": it.get("DOI"),
-                "venue": (it.get("container-title") or [name])[0],
-                "link": "https://doi.org/" + it.get("DOI", ""),
-                "abstract": clean(it.get("abstract")),
-                "source": "Crossref API",
-            })
+        out += [crossref_item(it, name) for it in items]
         cursor = msg.get("next-cursor")
         if not items or not cursor or len(items) < 1000:
             break
@@ -185,17 +333,56 @@ def match(paper, families):
     return score, fams
 
 
+def watch_list(s, mode):
+    """(names, errors): the authors watched for one subject."""
+    names, errors = list(s.get("authors", [])), []
+    if mode in ("first_last", "all"):
+        lists, errors = authors_of_known(s.get("known", []))
+        names += pick_authors(lists, mode)
+    names = pick_authors([[n] for n in names], "all")  # drop repeats
+    for n in s.get("ignore_authors", []):
+        names = [m for m in names if not same_person(split_name(m), split_name(n))]
+    return names, errors
+
+
 def main():
     cfg = json.load(open(os.path.join(HERE, "sources.json")))
     today = dt.datetime.now(dt.timezone.utc).date()
     since = (today - dt.timedelta(days=int(cfg.get("lookback_days", 8)))).isoformat()
     cap = int(cfg.get("max_candidates_per_subject", 10))
+    author_cap = int(cfg.get("max_author_candidates_per_subject", 5))
+    mode = cfg.get("watch_paper_authors", "first_last")
     result = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "since": since, "until": today.isoformat(), "subjects": {}}
 
-    journal_cache, biorxiv_cache = {}, None
+    if "--list-authors" in sys.argv:
+        for sid, s in cfg["subjects"].items():
+            names, errors = watch_list(s, mode)
+            print(f"{sid} ({len(names)}): " + "; ".join(names))
+            for e in errors:
+                print("  error:", e)
+        return 0
+
+    journal_cache, biorxiv_cache, author_cache = {}, None, {}
     for sid, s in cfg["subjects"].items():
         errors, pool, sources_used = [], [], []
+
+        watch, author_errors = watch_list(s, mode)
+        errors += author_errors
+        watch_split = [(n, split_name(n)) for n in watch]
+        failed = 0
+        for name in watch:
+            key = split_name(name)
+            try:
+                if key not in author_cache:
+                    author_cache[key] = arxiv_by_author(name, since) + crossref_by_author(name, since)
+                    time.sleep(1)
+                pool += author_cache[key]
+            except Exception as e:
+                failed += 1
+                errors.append(f"author search {name}: {e}")
+        if watch:
+            sources_used.append(f"author watch ({len(watch) - failed} of {len(watch)} authors searched)")
         try:
             pool += arxiv_search(s.get("arxiv_query", []), since)
             sources_used.append("arXiv")
@@ -242,23 +429,38 @@ def main():
             if not nt or ids & known or ids & seen_ids or nt in seen_titles:
                 continue
             score, fams = match(p, s["families"])
-            if not fams:
+            by = watched_in(p["authors"], watch_split)
+            if not fams and not by:
                 continue
             seen_ids |= ids
             seen_titles.add(nt)
+            p = dict(p)  # the author cache is shared between subjects
             p["families"], p["score"] = fams, score
+            p["watched_authors"] = by
+            p["matched_by"] = "keywords and authors" if fams and by else ("authors" if by else "keywords")
             p["authors"] = p["authors"][:8] + (["et al."] if len(p["authors"]) > 8 else [])
             p["abstract"] = p["abstract"][:900] + ("..." if len(p["abstract"]) > 900 else "")
             found.append(p)
-        found.sort(key=lambda p: (p["score"], p["date"] or ""), reverse=True)
+        rank = lambda p: (bool(p["families"]), p["score"], p["date"] or "")
+        # Keyword matches fill their slots as before. Author matches that are left over
+        # (mostly papers the keywords missed) get their own extra slots, so a noisy
+        # name can never push out a keyword match.
+        by_keyword = sorted((p for p in found if p["families"]), key=rank, reverse=True)[:cap]
+        chosen = {id(p) for p in by_keyword}
+        by_author = sorted((p for p in found if p["watched_authors"] and id(p) not in chosen),
+                           key=rank, reverse=True)[:author_cap]
+        picked = sorted(by_keyword + by_author, key=lambda p: (p["score"], p["date"] or ""), reverse=True)
         result["subjects"][sid] = {
             "title": s.get("title", sid),
             "matched": len(found),
-            "candidates": found[:cap],
+            "matched_by_authors": sum(1 for p in found if p["watched_authors"]),
+            "candidates": picked,
+            "watched_authors": watch,
             "sources": sources_used,
             "errors": errors,
         }
-        print(f"{sid}: {len(pool)} new items checked, {len(found)} matched, {len(errors)} errors")
+        print(f"{sid}: {len(pool)} new items checked, {len(found)} matched "
+              f"({result['subjects'][sid]['matched_by_authors']} by watched authors), {len(errors)} errors")
 
     with open(os.path.join(HERE, "candidates.json"), "w") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
